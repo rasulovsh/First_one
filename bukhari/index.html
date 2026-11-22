@@ -3,270 +3,239 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#07080f">
-<title>Имам Бухари · Аудиогид</title>
+<meta name="theme-color" content="#000000">
+<title>Bukhari: Islamic Art · Audio guide</title>
+<link rel="icon" href="img/logo-white.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#07080f;--ink:#f2e9d8;--soft:#bfb39a;--mute:rgba(242,233,216,.45);--gold:#c9a25a;--gold2:#ecd29a;--hair:rgba(201,162,90,.22);
-  --ease:cubic-bezier(.22,.61,.21,1)}
+:root{--bg:#000;--ink:#f4efe6;--soft:#bdb5a6;--mute:#7d776d;--gold:#bf9b62;--gold2:#dcc08e;--hair:rgba(191,155,98,.28);--ease:cubic-bezier(.22,.61,.21,1)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html{background:var(--bg)}
-body{background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,sans-serif;font-weight:400;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-.serif{font-family:"Cormorant Garamond",Georgia,serif}
-.view{display:none}.view.on{display:block}
+html,body{background:var(--bg);color:var(--ink)}
+body{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;-webkit-font-smoothing:antialiased;min-height:100vh;padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+a{color:inherit;text-decoration:none}
+.caps{font-family:Montserrat,sans-serif;font-weight:300;text-transform:uppercase;letter-spacing:.26em;font-size:10.5px}
+.gold{color:var(--gold)}
 
-/* ---------- STAGE ---------- */
-.stage{position:relative;height:100svh;min-height:560px;overflow:hidden;isolation:isolate}
-.bg{position:absolute;inset:-4%;background-size:cover;background-position:center;z-index:-3;opacity:0;
-  transform:scale(1.04);transition:opacity 2.4s var(--ease)}
-.bg.in{opacity:1;animation:kb 48s ease-in-out infinite alternate}
-@keyframes kb{0%{transform:scale(1.04) translate3d(0,0,0)}100%{transform:scale(1.2) translate3d(-2%,-3%,0)}}
-.shade{position:absolute;inset:0;z-index:-2;
-  background:radial-gradient(120% 70% at 50% 35%,rgba(7,8,15,0) 0%,rgba(7,8,15,.35) 55%,rgba(7,8,15,.92) 100%),
-             linear-gradient(180deg,rgba(7,8,15,.65) 0%,rgba(7,8,15,0) 22%,rgba(7,8,15,.1) 45%,rgba(7,8,15,.82) 72%,var(--bg) 100%)}
-.sweep{position:absolute;inset:-50% -100%;z-index:-1;pointer-events:none;
-  background:linear-gradient(105deg,transparent 42%,rgba(236,210,154,.07) 50%,transparent 58%);
-  animation:sweep 14s ease-in-out infinite}
-@keyframes sweep{0%,30%{transform:translateX(-40%)}70%,100%{transform:translateX(40%)}}
-canvas#dust{position:absolute;inset:0;z-index:-1;pointer-events:none;mix-blend-mode:screen}
+/* top bar */
+.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:calc(12px + env(safe-area-inset-top)) 20px 12px;
+  background:linear-gradient(#000 60%,rgba(0,0,0,0))}
+.bar .logo img{height:40px;display:block;opacity:.95}
+.langs{display:flex;gap:4px}
+.langs button{background:none;border:none;color:var(--mute);padding:8px 6px;cursor:pointer;font-family:Montserrat,sans-serif;font-weight:300;font-size:11px;letter-spacing:.2em}
+.langs button.on{color:var(--gold2)}
 
-.top{position:absolute;top:calc(18px + env(safe-area-inset-top));left:0;right:0;text-align:center;
-  font-size:10px;letter-spacing:.42em;text-transform:uppercase;color:var(--gold2);opacity:0;animation:up 1.6s .3s var(--ease) forwards}
-.top i{display:inline-block;width:4px;height:4px;background:var(--gold);transform:rotate(45deg);margin:0 10px 2px;font-style:normal}
+main{max-width:560px;margin:0 auto;padding:0 26px}
+.fade{opacity:0;transform:translateY(12px);animation:up 1.4s var(--ease) forwards}
+@keyframes up{to{opacity:1;transform:none}}
 
-.cap{position:absolute;left:0;right:0;bottom:calc(36px + env(safe-area-inset-bottom));padding:0 28px;text-align:center}
-.eyebrow{font-size:11px;letter-spacing:.38em;text-transform:uppercase;color:var(--gold);opacity:0;animation:up 1.4s .8s var(--ease) forwards}
-.title{font-size:clamp(38px,11vw,56px);line-height:.98;font-weight:500;margin:14px auto 0;max-width:12ch;letter-spacing:-.005em}
-.title span{display:inline-block;opacity:0;transform:translateY(18px);filter:blur(6px);animation:word 1.6s var(--ease) forwards}
-@keyframes word{to{opacity:1;transform:none;filter:none}}
-.rule{width:0;height:1px;margin:22px auto 0;background:linear-gradient(90deg,transparent,var(--gold),transparent);animation:rule 2.2s 1.6s var(--ease) forwards}
-@keyframes rule{to{width:120px}}
-.sub{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:19px;color:var(--soft);margin-top:14px;opacity:0;animation:up 1.6s 2s var(--ease) forwards}
-@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* arch */
+.arch-wrap{position:relative;width:min(70vw,300px);aspect-ratio:3/4.1;margin:10px auto 0}
+.arch{position:absolute;inset:0;clip-path:url(#archclip);-webkit-clip-path:url(#archclip);overflow:hidden;background:#0c0c0c}
+.arch img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);opacity:0;transition:opacity 2s var(--ease)}
+.arch img.in{opacity:1;animation:kb 40s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.08)}to{transform:scale(1.22) translate(-2%,-2%)}}
+.arch::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.55))}
+.arch-line{position:absolute;inset:-11px;width:calc(100% + 22px);height:calc(100% + 11px);overflow:visible;pointer-events:none}
+.arch-line path{fill:none;stroke:var(--gold);stroke-width:.8;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 3.2s .3s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
 
-/* subtitle line (during playback) */
-.line{position:relative;height:0;overflow:hidden;transition:height 1s var(--ease)}
-.playing .line{height:168px}
-.line p{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);font-family:"Cormorant Garamond",serif;font-size:21px;line-height:1.38;color:#efe4cd;
-  opacity:0;transition:opacity 1.4s var(--ease),filter 1.4s var(--ease);filter:blur(4px);padding:0 4px}
-.line p.on{opacity:1;filter:none}
-.playing .sub{display:none}
-.playing .title{font-size:clamp(30px,8.6vw,42px);transition:font-size 1s var(--ease)}
+.head{text-align:center;margin-top:28px}
+.eyebrow{color:var(--gold)}
+h1{font-weight:300;font-size:clamp(40px,11vw,54px);line-height:1;margin-top:12px;letter-spacing:-.005em}
+h1 em{font-style:italic}
+.sub{font-style:italic;font-size:19px;color:var(--soft);margin-top:12px;line-height:1.35}
+.byline{font-size:20px;color:var(--soft);margin-top:10px}
+.small{font-family:Montserrat,sans-serif;font-weight:300;font-size:12px;color:var(--mute);margin-top:8px;line-height:1.6;white-space:pre-line}
 
 /* player */
-.player{margin-top:26px;display:flex;align-items:center;justify-content:center;gap:28px;opacity:0;animation:up 1.6s 2.4s var(--ease) forwards}
-.side{width:54px;font-size:11px;color:var(--mute);font-variant-numeric:tabular-nums;letter-spacing:.06em;background:none;border:none;font-family:inherit;cursor:pointer}
-.side svg{width:22px;height:22px;stroke:var(--soft);fill:none;stroke-width:1.2;display:block;margin:0 auto 4px}
-.btn{position:relative;width:96px;height:96px;border-radius:50%;border:none;cursor:pointer;background:rgba(10,11,20,.35);
-  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-.halo{position:absolute;inset:-14px;border-radius:50%;background:radial-gradient(circle,rgba(236,210,154,.22),rgba(236,210,154,0) 65%);
-  transform:scale(var(--lv,1));transition:transform .12s linear;pointer-events:none}
-.idle .halo{animation:breathe 4.5s ease-in-out infinite}
-@keyframes breathe{0%,100%{transform:scale(.92);opacity:.6}50%{transform:scale(1.15);opacity:1}}
-.btn svg.r{position:absolute;inset:0;width:96px;height:96px;transform:rotate(-90deg)}
-.r circle{fill:none}
-.r .t{stroke:rgba(201,162,90,.35);stroke-width:1}
-.r .p{stroke:var(--gold2);stroke-width:1.6;stroke-linecap:round;transition:stroke-dashoffset .3s linear}
-.btn svg.i{position:absolute;inset:0;margin:auto;width:26px;height:26px;fill:var(--gold2)}
-.hint{margin-top:16px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--mute);opacity:0;animation:up 1.6s 2.8s var(--ease) forwards}
-.scrollcue{display:block;width:1px;height:28px;margin:14px auto 0;background:linear-gradient(var(--gold),transparent);opacity:.6;animation:cue 2.6s ease-in-out infinite}
-@keyframes cue{0%,100%{transform:scaleY(.4);transform-origin:top}50%{transform:scaleY(1)}}
+.player{display:flex;align-items:center;gap:18px;margin:30px 0 6px;padding:16px 0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+.pbtn{position:relative;flex:none;width:58px;height:58px;border-radius:50%;border:none;background:none;cursor:pointer}
+.pbtn svg{position:absolute;inset:0;width:58px;height:58px}
+.pbtn .ring{transform:rotate(-90deg);transform-origin:50% 50%}
+.pbtn .t{fill:none;stroke:var(--hair);stroke-width:1}
+.pbtn .p{fill:none;stroke:var(--gold2);stroke-width:1.4;stroke-linecap:round;transition:stroke-dashoffset .3s linear}
+.pbtn .i{fill:var(--gold2)}
+.pbtn.off{opacity:.35;cursor:default}
+.pbtn.breathe::before{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid var(--gold);animation:br 3.6s ease-out infinite}
+@keyframes br{from{transform:scale(1);opacity:.7}to{transform:scale(1.45);opacity:0}}
+.pinfo{flex:1;min-width:0}
+.plabel{color:var(--ink)}
+.track{position:relative;height:20px;margin-top:8px;cursor:pointer;touch-action:none}
+.track::before{content:"";position:absolute;left:0;right:0;top:9px;height:1px;background:rgba(244,239,230,.15)}
+.track i{position:absolute;left:0;top:9px;height:1px;width:0;background:var(--gold2)}
+.times{display:flex;justify-content:space-between;font-family:Montserrat,sans-serif;font-weight:300;font-size:11px;color:var(--mute);font-variant-numeric:tabular-nums}
 
-/* ---------- MORE ---------- */
-.more{padding:56px 28px 40px;max-width:560px;margin:0 auto}
-.label{font-size:10px;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);text-align:center;margin-bottom:26px}
-.facts{border-top:1px solid var(--hair)}
-.fact{display:flex;align-items:baseline;gap:18px;padding:20px 2px;border-bottom:1px solid var(--hair)}
-.fact b{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:40px;color:var(--gold2);min-width:118px;line-height:1}
-.fact span{font-size:14px;color:var(--soft);line-height:1.45;font-weight:300}
-.note{margin:40px 0 0;font-family:"Cormorant Garamond",serif;font-size:21px;line-height:1.5;color:#e2d6bd;text-align:center}
-.note em{color:var(--gold2)}
-details{margin-top:44px;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
-summary{list-style:none;cursor:pointer;padding:20px 0;text-align:center;font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--soft)}
+/* text blocks */
+.sec{margin-top:44px}
+.sec>.caps{display:block;text-align:center;color:var(--gold);margin-bottom:22px}
+.prose p{font-size:20px;line-height:1.55;color:#e9e2d4;margin-bottom:14px;font-weight:400}
+.quote{text-align:center;padding:6px 0}
+.orn{display:flex;justify-content:center;gap:5px;margin-bottom:16px}
+.orn i{width:6px;height:6px;background:var(--gold);transform:rotate(45deg)}
+.quote .narr{color:var(--gold);margin-bottom:12px}
+.quote blockquote{font-style:italic;font-size:22px;line-height:1.48;color:var(--ink);font-weight:300}
+.quote .src{margin-top:14px;color:var(--mute)}
+.quote .note{font-size:16px;color:var(--soft);margin-top:10px}
+.quote+.quote{margin-top:30px}
+
+.list a{display:flex;align-items:baseline;gap:16px;padding:16px 2px;border-top:1px solid var(--hair)}
+.list a:last-child{border-bottom:1px solid var(--hair)}
+.list .num{color:var(--gold);width:26px;flex:none}
+.list .tt{flex:1;font-size:22px;line-height:1.15}
+.list .tt small{display:block;font-size:15px;color:var(--mute);font-style:italic;margin-top:3px}
+.list .ar{color:var(--gold);font-family:Montserrat,sans-serif;font-weight:300}
+.list .dot{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--gold2);margin-left:8px;vertical-align:middle;opacity:.8}
+
+details{border-top:1px solid var(--hair)}
+details:last-of-type{border-bottom:1px solid var(--hair)}
+summary{list-style:none;cursor:pointer;padding:16px 2px;display:flex;justify-content:space-between;align-items:center;font-size:21px}
 summary::-webkit-details-marker{display:none}
-details .txt{padding:6px 0 26px}
-details .txt p{font-family:"Cormorant Garamond",serif;font-size:20px;line-height:1.55;color:#e6dbc3;margin-bottom:14px}
-.next{position:relative;display:block;margin-top:44px;height:190px;border-radius:4px;overflow:hidden;text-decoration:none;color:var(--ink)}
-.next .ni{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(1.05);transition:transform 6s var(--ease)}
-.next:hover .ni{transform:scale(1.12)}
-.next::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,8,15,.1),rgba(7,8,15,.88))}
-.next .nc{position:absolute;left:22px;right:22px;bottom:18px;z-index:1}
-.next small{font-size:10px;letter-spacing:.36em;text-transform:uppercase;color:var(--gold2)}
-.next h3{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:28px;line-height:1.05;margin-top:6px}
-.foot{text-align:center;margin-top:46px;font-size:10px;letter-spacing:.42em;text-transform:uppercase;color:rgba(242,233,216,.28)}
-.foot svg{display:block;width:26px;height:26px;margin:0 auto 14px;stroke:var(--gold);fill:none;stroke-width:1;opacity:.6}
+summary b{font-weight:300;color:var(--gold);font-family:Montserrat,sans-serif;transition:transform .4s}
+details[open] summary b{transform:rotate(45deg)}
+details .prose{padding:0 2px 10px}
+details .prose p{font-size:18px;color:var(--soft)}
 
-/* ---------- HOME ---------- */
-.home .cap{bottom:auto;top:50%;transform:translateY(-50%)}
-.home .shade{background:radial-gradient(120% 80% at 50% 50%,rgba(7,8,15,.55),rgba(7,8,15,.92)),linear-gradient(180deg,rgba(7,8,15,.6),rgba(7,8,15,.85))}
-.home .list{margin-top:34px;display:grid;gap:12px;opacity:0;animation:up 1.6s 2.2s var(--ease) forwards}
-.home .list a{display:flex;align-items:center;gap:16px;padding:14px 16px;border:1px solid var(--hair);text-decoration:none;color:var(--ink);text-align:left;
-  background:rgba(7,8,15,.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-.home .list small{font-size:10px;letter-spacing:.3em;color:var(--gold);width:22px}
-.home .list span{font-family:"Cormorant Garamond",serif;font-size:21px;flex:1}
-.home .list i{font-style:normal;color:var(--gold)}
-@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
+.nav{display:flex;flex-direction:column;gap:10px;margin-top:44px}
+.nav a{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border:1px solid var(--hair)}
+.nav a span:first-child{flex:none;margin-right:16px}
+.nav a span:last-child{font-size:22px;text-align:right}
+.nav a.sec2{border-color:transparent;padding:10px 20px;justify-content:center;color:var(--mute)}
+
+/* home */
+.home{text-align:center;padding-top:6vh}
+.home .mark{height:110px;margin:0 auto;display:block}
+.home h1{font-size:clamp(44px,13vw,62px);margin-top:34px}
+.home .tag{margin-top:18px;color:var(--gold)}
+.home .list{text-align:left;margin-top:40px}
+.foot{text-align:center;margin-top:50px;color:var(--mute)}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <clipPath id="archclip" clipPathUnits="objectBoundingBox"><path d="M0,1 V.34 C0,.17 .3,.07 .5,0 C.7,.07 1,.17 1,.34 V1 Z"/></clipPath>
+</defs></svg>
 
-<section class="view" id="v-ex">
-  <div class="stage idle" id="stage">
-    <div class="bg" id="bg"></div>
-    <div class="shade"></div><div class="sweep"></div>
-    <canvas id="dust"></canvas>
-    <div class="top">Bukhari<i></i>Exhibition</div>
-    <div class="cap">
-      <div class="eyebrow" id="eyebrow"></div>
-      <h1 class="title serif" id="title"></h1>
-      <div class="rule"></div>
-      <div class="sub" id="sub"></div>
-      <div class="line" id="line"></div>
-      <div class="player">
-        <button class="side" id="back" aria-label="Назад 10 секунд">
-          <svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg><span id="cur">0:00</span>
-        </button>
-        <button class="btn" id="btn" aria-label="Слушать">
-          <div class="halo" id="halo"></div>
-          <svg class="r" viewBox="0 0 96 96"><circle class="t" cx="48" cy="48" r="46"/><circle class="p" id="prog" cx="48" cy="48" r="46"/></svg>
-          <svg class="i" id="ico" viewBox="0 0 24 24"></svg>
-        </button>
-        <div class="side"><svg viewBox="0 0 24 24"><path d="M3 10v4M7 7v10M11 4v16M15 8v8M19 11v2"/></svg><span id="dur">1:00</span></div>
-      </div>
-      <div class="hint" id="hint">Нажмите, чтобы слушать</div>
-      <span class="scrollcue"></span>
-    </div>
-  </div>
+<header class="bar">
+  <a class="logo" href="#" aria-label="Bukhari Islamic Art Exhibition"><img src="img/logo-white.png" alt="Bukhari Islamic Art Exhibition"></a>
+  <nav class="langs" id="langs"></nav>
+</header>
+<main id="app"></main>
+<audio id="audio" preload="metadata" playsinline></audio>
 
-  <div class="more">
-    <div class="label">Факты</div>
-    <div class="facts" id="facts"></div>
-    <p class="note" id="note"></p>
-    <details><summary>Текст рассказа</summary><div class="txt" id="txt"></div></details>
-    <a class="next" id="next"></a>
-    <div class="foot"><svg viewBox="0 0 48 48"><path d="M24 2l6 14 14 6-14 6-6 14-6-14-14-6 14-6z"/><circle cx="24" cy="24" r="3"/></svg>Bukhari Exhibition</div>
-  </div>
-  <audio id="audio" preload="auto" playsinline></audio>
-</section>
-
-<section class="view" id="v-home">
-  <div class="stage home">
-    <div class="bg" id="hbg"></div>
-    <div class="shade"></div><div class="sweep"></div>
-    <div class="top">Bukhari<i></i>Exhibition</div>
-    <div class="cap">
-      <div class="eyebrow">Аудиогид</div>
-      <h1 class="title serif" id="htitle"></h1>
-      <div class="rule"></div>
-      <div class="sub">Наведите камеру на QR-код у экспоната</div>
-      <div class="list" id="list"></div>
-    </div>
-  </div>
-</section>
-
+<script src="data.js"></script>
+<script src="audio.js"></script>
 <script>
-const EX={
- "exhibit-1":{n:"Экспонат I",title:"Сто перепутанных хадисов",sub:"Как Багдад проверял память учёного из Бухары",img:"ex1.jpg",audio:"ex1.mp3",
-  facts:[["810","год рождения Имама Бухари в Бухаре"],["10 лет","возраст, когда он знал наизусть тысячи хадисов"],["100","хадисов в багдадском испытании"]],
-  note:"<em>Иснад</em> — цепочка людей, через которых хадис дошёл от пророка до учёного. Подменить иснад значило подделать происхождение текста.",
-  text:["Бухара, начало девятого века. Мальчику по имени Мухаммад около десяти лет, а он уже знает наизусть тысячи хадисов — преданий о словах и делах пророка Мухаммада.",
-   "Годы спустя, уже известным учёным, он приехал в Багдад. Местные знатоки решили его испытать.",
-   "Они взяли сто хадисов и перепутали их: текст одного приставили к цепочке передатчиков другого.",
-   "Десять человек по очереди зачитали ему по десять искажённых преданий.",
-   "На каждое Бухари отвечал одно и то же: «Я такого не знаю».",
-   "А когда последний закончил, он повернулся к первому и спокойно восстановил все сто хадисов.",
-   "Каждый текст вернулся к своей цепочке, в том самом порядке, в каком их читали.",
-   "Зал замолчал. С того дня в Багдаде никто больше не сомневался в памяти учёного из Бухары."]},
- "exhibit-2":{n:"Экспонат II",title:"Книга из шестисот тысяч",sub:"Шестнадцать лет работы над «Сахих аль-Бухари»",img:"ex2.jpg",audio:"ex2.mp3",
-  facts:[["16 лет","работы над сборником"],["600 000","преданий прошли через его руки"],["7 000+","вошли в книгу"]],
-  note:"<em>Сахих</em> по-арабски значит «достоверный». Так называют хадисы, прошедшие самую строгую проверку.",
-  text:["«Сахих аль-Бухари». Эту книгу называют самой достоверной после Корана.",
-   "Имам Бухари собирал её шестнадцать лет. Через его руки прошли около шестисот тысяч преданий. В книгу он оставил чуть больше семи тысяч.",
-   "Как он выбирал? Он проверял каждого человека в цепочке передачи: честен ли он, крепка ли его память, встречался ли он лично с тем, от кого услышал хадис.",
-   "Если хотя бы одно звено вызывало сомнение, предание отклонялось, каким бы красивым оно ни было.",
-   "Рассказывают, что прежде чем записать очередной хадис, Бухари совершал омовение и молитву в два ракаата.",
-   "Двенадцать веков назад не было ни интернета, ни проверки фактов.",
-   "Был человек, который отказывался принимать на веру то, что не мог проверить."]}
+const G=window.GUIDE, A=window.AUDIO||{};
+const UI={
+ uz:{guide:"Audiogid",room:n=>`${n}-XONA`,listen:"Tinglash",playing:"Tinglanmoqda",paused:"Pauza",again:"Yana tinglash",soon:"Audio tayyorlanmoqda",
+   works:"Xona asarlari",artists:"Sanʼatkorlar",transcript:"Audiogid matni",next:"Keyingi xona",back:"Xonaga qaytiş",all:"Barça xonalar",
+   intro:"Kirish",nextw:"Keyingi asar",about:"Körgazma haqida",title:"Buxoriy: Islom sanʼati",tag:"Qalblarni boğlagan meros",tagEm:"meros",
+   hint:"Xonaga kiraverişda yoki asar yonidagi QR-kodni skanerlang",inscr:"Yozuv",start:"Ekskursiyani boşlaş"},
+ ru:{guide:"Аудиогид",room:n=>`ЗАЛ ${n}`,listen:"Слушать",playing:"Идёт рассказ",paused:"Пауза",again:"Послушать ещё раз",soon:"Аудио готовится",
+   works:"Работы зала",artists:"Художники",transcript:"Текст аудиогида",next:"Следующий зал",back:"Вернуться в зал",all:"Все залы",
+   intro:"Вступление",nextw:"Следующая работа",about:"О выставке",title:"Бухари: исламское искусство",tag:"Соединяя сердца с наследием",tagEm:"наследием",
+   hint:"Сканируйте QR-код у входа в зал или рядом с работой",inscr:"Надпись",start:"Начать экскурсию"},
+ en:{guide:"Audio guide",room:n=>`ROOM ${n}`,listen:"Listen",playing:"Now playing",paused:"Paused",again:"Listen again",soon:"Audio coming soon",
+   works:"Works in this room",artists:"Artists",transcript:"Audio transcript",next:"Next room",back:"Back to the room",all:"All rooms",
+   intro:"Introduction",nextw:"Next work",about:"About the exhibition",title:"Bukhari: Islamic Art",tag:"Connecting heritage and hearts",tagEm:"hearts",
+   hint:"Scan the QR code at the room entrance or next to a work",inscr:"Inscription",start:"Start the tour"}
 };
-const KEYS=Object.keys(EX),$=id=>document.getElementById(id);
-const audio=$("audio"),prog=$("prog"),C=2*Math.PI*46;prog.style.strokeDasharray=C;prog.style.strokeDashoffset=C;
-const PLAY='<path d="M8 5.2v13.6L19 12z"/>',PAUSE='<path d="M7.5 5h2.6v14H7.5zM13.9 5h2.6v14h-2.6z"/>';
-const fmt=s=>isFinite(s)?Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0"):"0:00";
-const words=(el,t,d0)=>{el.innerHTML=t.split(" ").map((w,i)=>`<span style="animation-delay:${d0+i*.14}s">${w}</span>`).join(" ")};
-let cur=null,marks=[],lastIdx=-1;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const paras=s=>(s||"").split(/\n\s*\n|\n/).filter(x=>x.trim()).map(p=>`<p>${esc(p.trim())}</p>`).join("");
+let lang=(()=>{try{const s=localStorage.getItem("bx-lang");if(s)return s}catch(_){}const n=(navigator.language||"").slice(0,2);return n==="uz"?"uz":n==="ru"?"ru":"en"})();
+const t=k=>UI[lang][k];
+const pick=o=>o?(o[lang]||o.en||o.ru||""):"";
 
-function preload(src,cb){const im=new Image();im.onload=cb;im.onerror=cb;im.src=src}
+const index={};G.rooms.forEach(r=>{index[r.id]={kind:"room",r};r.works.forEach((w,i)=>index[w.id]={kind:"work",r,w,i})});
 
-function show(){
-  const k=location.hash.slice(1);audio.pause();window.scrollTo(0,0);
-  document.querySelectorAll(".view").forEach(v=>v.classList.remove("on"));
-  if(!EX[k]){
-    $("v-home").classList.add("on");words($("htitle"),"Имам Бухари",1);
-    preload(EX[KEYS[1]].img,()=>{$("hbg").style.backgroundImage=`url(${EX[KEYS[1]].img})`;$("hbg").classList.add("in")});
-    $("list").innerHTML=KEYS.map((x,i)=>`<a href="#${x}"><small>0${i+1}</small><span>${EX[x].title}</span><i>→</i></a>`).join("");
-    return;
-  }
-  const e=EX[k];cur=e;$("v-ex").classList.add("on");
-  // restart entrance animations
-  const st=$("stage");st.classList.remove("playing");st.classList.add("idle");
-  st.querySelectorAll(".eyebrow,.rule,.sub,.player,.hint,.top").forEach(n=>{n.style.animation="none";n.offsetHeight;n.style.animation=""});
-  $("bg").classList.remove("in");
-  preload(e.img,()=>{$("bg").style.backgroundImage=`url(${e.img})`;requestAnimationFrame(()=>$("bg").classList.add("in"))});
-  $("eyebrow").textContent=e.n;words($("title"),e.title,1.1);$("sub").textContent=e.sub;
-  $("line").innerHTML=e.text.map(p=>`<p>${p}</p>`).join("");lastIdx=-1;
-  $("facts").innerHTML=e.facts.map(f=>`<div class="fact"><b>${f[0]}</b><span>${f[1]}</span></div>`).join("");
-  $("note").innerHTML=e.note;$("txt").innerHTML=e.text.map(p=>`<p>${p}</p>`).join("");
-  const nk=KEYS[(KEYS.indexOf(k)+1)%KEYS.length],n=EX[nk];
-  $("next").href="#"+nk;$("next").innerHTML=`<div class="ni" style="background-image:url(${n.img})"></div><div class="nc"><small>Следующий экспонат</small><h3>${n.title}</h3></div>`;
-  // paragraph timing proportional to text length
-  const tot=e.text.reduce((a,p)=>a+p.length,0);let acc=0;marks=e.text.map(p=>{const s=acc/tot;acc+=p.length;return s});
-  audio.src=e.audio;$("ico").innerHTML=PLAY;$("hint").textContent="Нажмите, чтобы слушать";
-  prog.style.strokeDashoffset=C;$("cur").textContent="0:00";
-  document.title=e.title+" · Имам Бухари";
+function langs(){$("#langs").innerHTML=["uz","ru","en"].map(l=>`<button class="${l===lang?"on":""}" data-l="${l}">${l.toUpperCase()}</button>`).join("");
+  $("#langs").querySelectorAll("button").forEach(b=>b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem("bx-lang",lang)}catch(_){};document.documentElement.lang=lang;render(true)})}
+
+function arch(img){return `<div class="arch-wrap fade"><div class="arch"><img src="${img}" alt="" onload="this.classList.add('in')"></div>
+  <svg class="arch-line" viewBox="0 0 1 1" preserveAspectRatio="none"><path pathLength="1" d="M0,1 V.34 C0,.17 .3,.07 .5,0 C.7,.07 1,.17 1,.34 V1"/></svg></div>`}
+function player(id){const has=A[lang]&&A[lang][id];
+  return `<div class="player fade" style="animation-delay:.6s"><button class="pbtn ${has?"breathe":"off"}" id="pbtn" ${has?"":"disabled"} aria-label="${t("listen")}">
+   <svg viewBox="0 0 58 58"><g class="ring"><circle class="t" cx="29" cy="29" r="28"/><circle class="p" id="pring" cx="29" cy="29" r="28"/></g><path class="i" id="picon" d="M24 20v18l14-9z"/></svg></button>
+   <div class="pinfo"><div class="plabel caps" id="plabel">${has?t("listen"):t("soon")}</div>${has?`<div class="track" id="track"><i id="pfill"></i></div><div class="times"><span id="pcur">0:00</span><span id="pdur"></span></div>`:""}</div></div>`}
+function quotes(q){return (q||[]).map(x=>`<div class="quote"><div class="orn"><i></i><i></i></div>${x.narr&&pick(x.narr)?`<div class="narr caps">${esc(pick(x.narr))}</div>`:""}
+  <blockquote>${esc(pick(x.text))}</blockquote>${x.src?`<div class="src caps">${esc(pick(x.src))}</div>`:""}${x.note&&pick(x.note)?`<div class="note">${esc(pick(x.note))}</div>`:""}</div>`).join("")}
+function transcript(id){const v=G.vo[lang]&&G.vo[lang][id];return v?`<details><summary>${t("transcript")}<b>+</b></summary><div class="prose">${paras(v)}</div></details>`:""}
+const dot=id=>A[lang]&&A[lang][id]?`<span class="dot"></span>`:"";
+
+function vHome(){return `<section class="home">
+  <img class="mark fade" src="img/logo-white.png" alt="">
+  <h1 class="fade" style="animation-delay:.3s">${esc(t("title"))}</h1>
+  <div class="tag caps fade" style="animation-delay:.6s">${esc(t("tag"))}</div>
+  <div class="list fade" style="animation-delay:.9s">
+   <a href="#intro"><span class="num caps">00</span><span class="tt">${esc(t("intro"))}${dot("intro")}<small>${esc(t("about"))}</small></span><span class="ar">→</span></a>
+   ${G.rooms.map(r=>`<a href="#${r.id}"><span class="num caps">0${r.n}</span><span class="tt">${esc(pick(r.name))}${dot(r.id)}<small>${esc(pick(r.line))}</small></span><span class="ar">→</span></a>`).join("")}
+  </div><p class="foot caps">${esc(t("hint"))}</p></section>`}
+
+function vIntro(){const I=G.intro;return `${arch(I.img)}
+  <div class="head"><div class="eyebrow caps fade" style="animation-delay:.2s">${esc(t("intro"))}</div><h1 class="fade" style="animation-delay:.35s">${esc(t("title"))}</h1>
+  <div class="sub fade" style="animation-delay:.5s">${esc(t("tag"))}</div></div>
+  ${player("intro")}
+  <div class="sec prose">${paras(pick(I.lead))}</div>
+  ${transcript("intro")}
+  <details><summary>${t("about")}<b>+</b></summary><div class="prose">${paras(pick(I.text))}</div></details>
+  <div class="nav"><a href="#room-1"><span class="caps gold">${t("start")}</span><span>${esc(pick(G.rooms[0].name))} →</span></a><a class="sec2 caps" href="#">${t("all")}</a></div>`}
+
+function vRoom(r){const nr=G.rooms[r.n];return `${arch(r.img)}
+  <div class="head"><div class="eyebrow caps fade" style="animation-delay:.2s">${t("room")(r.n)}</div><h1 class="fade" style="animation-delay:.35s">${esc(pick(r.name))}</h1>
+  <div class="sub fade" style="animation-delay:.5s">${esc(pick(r.line))}</div></div>
+  ${player(r.id)}
+  <div class="sec prose">${paras(pick(r.desc))}</div>
+  ${r.quote?`<div class="sec">${quotes(r.quote)}</div>`:""}
+  ${r.works.length?`<div class="sec"><span class="caps">${t("works")}</span><div class="list">${r.works.map((w,i)=>`<a href="#${w.id}"><span class="num caps">${String(i+1).padStart(2,"0")}</span><span class="tt">${esc(pick(w.title))}${dot(w.id)}${w.artist?`<small>${esc(pick(w.artist))}</small>`:""}</span><span class="ar">→</span></a>`).join("")}</div></div>`:""}
+  <div class="sec">${transcript(r.id)}${r.artists.length?r.artists.map(a=>`<details><summary>${esc(pick(a.name))}<b>+</b></summary><div class="prose">${paras(pick(a.bio))}</div></details>`).join(""):""}</div>
+  <div class="nav">${nr?`<a href="#${nr.id}"><span class="caps gold">${t("next")}</span><span>${esc(pick(nr.name))} →</span></a>`:""}<a class="sec2 caps" href="#">${t("all")}</a></div>`}
+
+function vWork(r,w,i){const nw=r.works[i+1];return `${arch(r.img)}
+  <div class="head"><div class="eyebrow caps fade" style="animation-delay:.2s">${t("room")(r.n)} · ${esc(pick(r.name))}</div>
+  <h1 class="fade" style="animation-delay:.35s">${esc(pick(w.title))}</h1>
+  ${w.artist?`<div class="byline fade" style="animation-delay:.5s">${esc(pick(w.artist))}</div>`:""}
+  ${w.material&&pick(w.material)?`<div class="small fade" style="animation-delay:.6s">${esc(pick(w.material))}</div>`:""}</div>
+  ${player(w.id)}
+  <div class="sec prose">${paras(pick(w.about))}</div>
+  ${w.inscr&&pick(w.inscr)?`<div class="sec"><span class="caps">${t("inscr")}</span><div class="prose" style="text-align:center"><p><em>${esc(pick(w.inscr))}</em></p></div></div>`:""}
+  ${w.quotes.length?`<div class="sec">${quotes(w.quotes)}</div>`:""}
+  <div class="sec">${transcript(w.id)}</div>
+  <div class="nav">${nw?`<a href="#${nw.id}"><span class="caps gold">${t("nextw")}</span><span>${esc(pick(nw.title))} →</span></a>`:""}<a href="#${r.id}"><span class="caps gold">${t("back")}</span><span>${esc(pick(r.name))}</span></a></div>`}
+
+/* audio */
+const audio=$("#audio"),C=2*Math.PI*28;let curId=null;
+const fmt=s=>isFinite(s)?Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0"):"";
+function wirePlayer(id){
+  const b=$("#pbtn");if(!b||b.disabled)return;const ring=$("#pring");ring.style.strokeDasharray=C;ring.style.strokeDashoffset=C;
+  const src=`audio/${lang}/${id}.mp3`;
+  if(curId!==lang+id){audio.pause();audio.src=src;curId=lang+id}else sync();
+  b.onclick=()=>{audio.paused?audio.play().catch(()=>{}):audio.pause()};
+  const tr=$("#track");tr.addEventListener("pointerdown",e=>{const r=tr.getBoundingClientRect();if(audio.duration)audio.currentTime=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*audio.duration});
+  sync();
 }
+function sync(){const b=$("#pbtn");if(!b||b.disabled)return;const p=audio.duration?audio.currentTime/audio.duration:0;
+  $("#pring").style.strokeDashoffset=C*(1-p);const f=$("#pfill");if(f)f.style.width=(p*100)+"%";
+  if($("#pcur"))$("#pcur").textContent=fmt(audio.currentTime);if($("#pdur"))$("#pdur").textContent=fmt(audio.duration);
+  $("#picon").setAttribute("d",audio.paused?"M24 20v18l14-9z":"M22 20h4.5v18H22zM31.5 20H36v18h-4.5z");
+  b.classList.toggle("breathe",audio.paused&&audio.currentTime===0);
+  $("#plabel").textContent=audio.ended?t("again"):!audio.paused?t("playing"):audio.currentTime>0?t("paused"):t("listen")}
+["play","pause","timeupdate","loadedmetadata","ended"].forEach(e=>audio.addEventListener(e,sync));
 
-/* audio-reactive halo */
-let actx,an,buf;
-function initAnalyser(){
-  if(actx)return;try{actx=new (window.AudioContext||window.webkitAudioContext)();const src=actx.createMediaElementSource(audio);
-  an=actx.createAnalyser();an.fftSize=512;buf=new Uint8Array(an.fftSize);src.connect(an);an.connect(actx.destination)}catch(_){actx=null}
+function render(keepScroll){
+  langs();const h=location.hash.slice(1);const x=index[h];let html,id=null,title=t("title");
+  if(h==="intro"){html=vIntro();id="intro";title=t("intro")}
+  else if(x&&x.kind==="room"){html=vRoom(x.r);id=x.r.id;title=pick(x.r.name)}
+  else if(x&&x.kind==="work"){html=vWork(x.r,x.w,x.i);id=x.w.id;title=pick(x.w.title)}
+  else html=vHome();
+  $("#app").innerHTML=html;document.title=title+" · Bukhari: Islamic Art";
+  if(!keepScroll)window.scrollTo(0,0);
+  if(id)wirePlayer(id);else{audio.pause();curId=null}
 }
-function tick(){
-  if(an&&!audio.paused){an.getByteTimeDomainData(buf);let s=0;for(const v of buf){const d=(v-128)/128;s+=d*d}
-    const rms=Math.sqrt(s/buf.length);$("halo").style.setProperty("--lv",(1+Math.min(rms*3.2,.55)).toFixed(3))}
-  requestAnimationFrame(tick)
-}
-requestAnimationFrame(tick);
-
-$("btn").onclick=()=>{initAnalyser();if(actx&&actx.state==="suspended")actx.resume();audio.paused?audio.play().catch(()=>{}):audio.pause()};
-$("back").onclick=()=>{audio.currentTime=Math.max(0,audio.currentTime-10)};
-audio.onplay=()=>{$("stage").classList.add("playing");$("stage").classList.remove("idle");$("ico").innerHTML=PAUSE;$("hint").textContent="Идёт рассказ"};
-audio.onpause=()=>{$("ico").innerHTML=PLAY;if(!audio.ended)$("hint").textContent="Пауза";$("halo").style.setProperty("--lv",1)};
-audio.onended=()=>{$("ico").innerHTML=PLAY;$("hint").textContent="Послушать ещё раз";$("stage").classList.add("idle")};
-audio.onloadedmetadata=()=>$("dur").textContent=fmt(audio.duration);
-audio.ontimeupdate=()=>{
-  const p=audio.duration?audio.currentTime/audio.duration:0;prog.style.strokeDashoffset=C*(1-p);$("cur").textContent=fmt(audio.currentTime);
-  let i=0;for(let j=0;j<marks.length;j++)if(p>=marks[j]-.01)i=j;
-  if(i!==lastIdx){const ps=$("line").children;[...ps].forEach((x,j)=>x.classList.toggle("on",j===i));lastIdx=i}
-};
-
-/* gold dust */
-(function(){
-  const c=$("dust"),x=c.getContext("2d");let W,H,P=[];const dpr=Math.min(devicePixelRatio||1,2);
-  function rs(){W=c.width=c.offsetWidth*dpr;H=c.height=c.offsetHeight*dpr}
-  function mk(){return{x:Math.random()*W,y:Math.random()*H,r:(Math.random()*1.4+.3)*dpr,vy:-(Math.random()*.18+.04)*dpr,vx:(Math.random()-.5)*.08*dpr,
-    a:Math.random()*Math.PI*2,s:Math.random()*.012+.004}}
-  rs();for(let i=0;i<70;i++)P.push(mk());addEventListener("resize",rs);
-  (function f(){x.clearRect(0,0,W,H);for(const p of P){p.y+=p.vy;p.x+=p.vx+Math.sin(p.a)*.12;p.a+=p.s;
-    if(p.y<-10){p.y=H+10;p.x=Math.random()*W}
-    const al=(.35+.65*Math.abs(Math.sin(p.a)))*.55;const g=x.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*4);
-    g.addColorStop(0,`rgba(246,222,170,${al})`);g.addColorStop(1,"rgba(246,222,170,0)");x.fillStyle=g;x.beginPath();x.arc(p.x,p.y,p.r*4,0,7);x.fill()}
-    requestAnimationFrame(f)})();
-})();
-
-addEventListener("hashchange",show);show();
+addEventListener("hashchange",()=>render(false));
+document.documentElement.lang=lang;render(false);
 </script>
 </body>
 </html>
