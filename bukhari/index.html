@@ -156,14 +156,15 @@ function langs(){$("#langs").innerHTML=["uz","ru","en"].map(l=>`<button class="$
 
 function arch(img){return `<div class="arch-wrap fade"><div class="arch"><img src="${img}" alt="" onload="this.classList.add('in')"></div>
   <svg class="arch-line" viewBox="0 0 1 1" preserveAspectRatio="none"><path pathLength="1" d="M0,1 V.34 C0,.17 .3,.07 .5,0 C.7,.07 1,.17 1,.34 V1"/></svg></div>`}
-function player(id){const has=A[lang]&&A[lang][id];
+const alang=id=>(A[lang]&&A[lang][id])?lang:(A.ru&&A.ru[id])?"ru":(A.en&&A.en[id])?"en":(A.uz&&A.uz[id])?"uz":null;
+function player(id){const al=alang(id),has=!!al;
   return `<div class="player fade" style="animation-delay:.6s"><button class="pbtn ${has?"breathe":"off"}" id="pbtn" ${has?"":"disabled"} aria-label="${t("listen")}">
    <svg viewBox="0 0 58 58"><g class="ring"><circle class="t" cx="29" cy="29" r="28"/><circle class="p" id="pring" cx="29" cy="29" r="28"/></g><path class="i" id="picon" d="M24 20v18l14-9z"/></svg></button>
-   <div class="pinfo"><div class="plabel caps" id="plabel">${has?t("listen"):t("soon")}</div>${has?`<div class="track" id="track"><i id="pfill"></i></div><div class="times"><span id="pcur">0:00</span><span id="pdur"></span></div>`:""}</div></div>`}
+   <div class="pinfo"><div class="plabel caps"><span id="plabel">${has?t("listen"):t("soon")}</span>${has&&al!==lang?` <span class="gold">· ${al.toUpperCase()}</span>`:""}</div>${has?`<div class="track" id="track"><i id="pfill"></i></div><div class="times"><span id="pcur">0:00</span><span id="pdur"></span></div>`:""}</div></div>`}
 function quotes(q){return (q||[]).map(x=>`<div class="quote"><div class="orn"><i></i><i></i></div>${x.narr&&pick(x.narr)?`<div class="narr caps">${esc(pick(x.narr))}</div>`:""}
   <blockquote>${esc(pick(x.text))}</blockquote>${x.src?`<div class="src caps">${esc(pick(x.src))}</div>`:""}${x.note&&pick(x.note)?`<div class="note">${esc(pick(x.note))}</div>`:""}</div>`).join("")}
 function transcript(id){const v=G.vo[lang]&&G.vo[lang][id];return v?`<details><summary>${t("transcript")}<b>+</b></summary><div class="prose">${paras(v)}</div></details>`:""}
-const dot=id=>A[lang]&&A[lang][id]?`<span class="dot"></span>`:"";
+const dot=id=>alang(id)?`<span class="dot"></span>`:"";
 
 function vHome(){return `<section class="home">
   <img class="mark fade" src="img/logo-white.png" alt="">
@@ -210,8 +211,8 @@ const audio=$("#audio"),C=2*Math.PI*28;let curId=null;
 const fmt=s=>isFinite(s)?Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0"):"";
 function wirePlayer(id){
   const b=$("#pbtn");if(!b||b.disabled)return;const ring=$("#pring");ring.style.strokeDasharray=C;ring.style.strokeDashoffset=C;
-  const src=`audio/${lang}/${id}.mp3`;
-  if(curId!==lang+id){audio.pause();audio.src=src;curId=lang+id}else sync();
+  const al=alang(id),src=`audio/${al}/${id}.mp3`;
+  if(curId!==al+id){audio.pause();audio.src=src;curId=al+id}else sync();
   b.onclick=()=>{audio.paused?audio.play().catch(()=>{}):audio.pause()};
   const tr=$("#track");tr.addEventListener("pointerdown",e=>{const r=tr.getBoundingClientRect();if(audio.duration)audio.currentTime=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*audio.duration});
   sync();
