@@ -126,6 +126,21 @@ details .prose p{font-size:18px;color:var(--soft)}
 .rooms a:first-child{text-align:left}.rooms a:last-child{text-align:right}.rooms a.c{text-align:center;color:var(--gold)}
 .rooms .ph{flex:1}
 
+.pill{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;margin-top:14px;padding:15px 18px;border-radius:12px;cursor:pointer;
+  border:1px solid rgba(220,192,142,.55);background:rgba(191,155,98,.16);color:var(--gold2);position:relative}
+.pill svg{width:20px;height:20px;fill:var(--gold2);flex:none}
+.pill #plabel{color:var(--ink);font-size:11.5px}
+.pill .pd{color:var(--soft);margin-left:auto}
+.pill.off{opacity:.4;cursor:default}
+.pill.breathe::after{content:"";position:absolute;inset:-1px;border-radius:12px;border:1px solid var(--gold);animation:br2 3.2s ease-out infinite}
+@keyframes br2{from{opacity:.8;transform:scale(1)}to{opacity:0;transform:scale(1.06,1.25)}}
+.seek{max-height:0;overflow:hidden;opacity:0;transition:max-height .6s var(--ease),opacity .6s}
+.glass.on .seek{max-height:60px;opacity:1}
+.glass.on .pill .pd{display:none}
+.seek .track{height:24px;margin-top:10px}
+.seek .track::before{top:11px;height:2px;border-radius:2px}
+.seek .track i{top:11px;height:2px;border-radius:2px}
+.seek .track b{position:absolute;top:6px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--gold2);box-shadow:0 0 0 4px rgba(220,192,142,.18)}
 /* exhibit buttons */
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
 .tiles>.caps{grid-column:1/-1;color:var(--gold);text-align:center;margin-bottom:4px}
@@ -194,17 +209,18 @@ function langs(){$("#langs").innerHTML=["uz","ru","en"].map(l=>`<button class="$
 function arch(img){return `<div class="arch-wrap fade"><div class="arch"><img src="${img}" alt="" onload="this.classList.add('in')"></div>
   <svg class="arch-line" viewBox="0 0 1 1" preserveAspectRatio="none"><path pathLength="1" d="M0,1 V.34 C0,.17 .3,.07 .5,0 C.7,.07 1,.17 1,.34 V1"/></svg></div>`}
 const alang=id=>(A[lang]&&A[lang][id])?lang:(A.ru&&A.ru[id])?"ru":(A.en&&A.en[id])?"en":(A.uz&&A.uz[id])?"uz":null;
-function player(id){const al=alang(id),has=!!al;const k=SEQ.indexOf(id),pv=SEQ[k-1],nx=SEQ[k+1];
-  const skip=(to,d,lab)=>`<a class="skip ${to?"":"off"}" href="${to?"#"+to:"#"}" data-go="${to||""}" aria-label="${lab}"><svg viewBox="0 0 24 24">${d}</svg></a>`;
-  return `<div class="ctrl">${skip(pv,'<path d="M6 5h2v14H6zM20 5v14L9 12z"/>',t("prev"))}
-   <button class="pbtn ${has?"breathe":"off"}" id="pbtn" ${has?"":"disabled"} aria-label="${t("listen")}">
-   <svg viewBox="0 0 58 58"><g class="ring"><circle class="t" cx="29" cy="29" r="28"/><circle class="p" id="pring" cx="29" cy="29" r="28"/></g><path class="i" id="picon" d="M24 20v18l14-9z"/></svg></button>
-   ${skip(nx,'<path d="M16 5h2v14h-2zM4 5v14l11-7z"/>',t("nexta"))}</div>
-   ${has?`<div class="track" id="track"><i id="pfill"></i></div>`:""}<div class="times"><span id="pcur">${has?"0:00":""}</span><span class="plabel caps"><span id="plabel">${has?t("listen"):t("soon")}</span>${has&&al!==lang?` <span class="gold">· ${al.toUpperCase()}</span>`:""}</span><span id="pdur"></span></div>`}
+function player(id){const al=alang(id),has=!!al;
+  return `<button class="pill ${has?"breathe":"off"}" id="pbtn" ${has?"":"disabled"}><svg viewBox="0 0 24 24"><path id="picon" d="M8 5v14l11-7z"/></svg>
+   <span class="caps" id="plabel">${has?t("listen"):t("soon")}</span>${has&&al!==lang?`<span class="caps gold">${al.toUpperCase()}</span>`:""}<span class="caps pd" id="pdur0"></span></button>
+   ${has?`<div class="seek" id="seek"><div class="track" id="track"><i id="pfill"></i><b id="knob"></b></div><div class="times"><span id="pcur">0:00</span><span id="pdur"></span></div></div>`:""}`}
 function roomsRow(r){const i=r?r.n-1:-1,p=G.rooms[i-1],n=G.rooms[i+1]||null;
   const pl=p?`<a class="caps" href="#${p.id}">← ${esc(pick(p.name))}</a>`:(r?`<a class="caps" href="#intro">← ${esc(t("intro"))}</a>`:`<span class="ph"></span>`);
   const nl=n?`<a class="caps" href="#${n.id}">${esc(pick(n.name))} →</a>`:`<a class="caps" href="#">${esc(t("all"))}</a>`;
   return `<div class="rooms">${pl}<a class="caps c" href="#">${esc(t("all"))}</a>${nl}</div>`}
+function worksRow(r,i){const w=r.works,p=w[i-1],n=w[i+1],nr=G.rooms[r.n];
+  const pl=p?`<a class="caps" href="#${p.id}">← ${esc(pick(p.title))}</a>`:`<a class="caps" href="#${r.id}">← ${esc(pick(r.name))}</a>`;
+  const nl=n?`<a class="caps" href="#${n.id}">${esc(pick(n.title))} →</a>`:nr?`<a class="caps" href="#${nr.id}">${esc(pick(nr.name))} →</a>`:`<a class="caps" href="#">${esc(t("all"))}</a>`;
+  return `<div class="rooms">${pl}<a class="caps c" href="#${r.id}">${esc(t("roomw"))}</a>${nl}</div>`}
 function hero(img,eyebrow,title,by,id,r,extra){return `<div class="hero">${arch(img)}<div class="glass fade" style="animation-delay:.25s">
   <span class="eyebrow caps">${eyebrow}</span><h1>${esc(title)}</h1>${by?`<div class="by">${esc(by)}</div>`:""}
   ${player(id)}${extra||roomsRow(r)}</div></div>`}
@@ -237,7 +253,7 @@ function vRoom(r){return `${hero(r.img,t("room")(r.n),pick(r.name),pick(r.line),
   ${r.quote?`<div class="sec">${quotes(r.quote)}</div>`:""}
   <div class="sec">${transcript(r.id)}${r.artists.length?r.artists.map(a=>`<details><summary>${esc(pick(a.name))}<b>+</b></summary><div class="prose">${paras(pick(a.bio))}</div></details>`).join(""):""}</div></div>`}
 
-function vWork(r,w,i){return `${hero(r.img,`${t("room")(r.n)} · ${esc(pick(r.name))}`,pick(w.title),pick(w.artist),w.id,r)}
+function vWork(r,w,i){return `${hero(r.img,`${t("room")(r.n)} · ${esc(pick(r.name))}`,pick(w.title),pick(w.artist),w.id,r,worksRow(r,i))}
   ${tiles(r,w.id,t("works"))}
   <div class="info">
   ${w.material&&pick(w.material)?`<div class="small" style="text-align:center;margin-bottom:18px">${esc(pick(w.material))}</div>`:""}
@@ -247,20 +263,23 @@ function vWork(r,w,i){return `${hero(r.img,`${t("room")(r.n)} · ${esc(pick(r.na
   <div class="sec">${transcript(w.id)}</div></div>`}
 
 /* audio */
-const audio=$("#audio"),C=2*Math.PI*28;let curId=null;
+const audio=$("#audio");let curId=null;
 const fmt=s=>isFinite(s)?Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0"):"";
 function wirePlayer(id){
-  const b=$("#pbtn");if(!b||b.disabled)return;const ring=$("#pring");ring.style.strokeDasharray=C;ring.style.strokeDashoffset=C;
+  const b=$("#pbtn");if(!b||b.disabled)return;
   const al=alang(id),src=`audio/${al}/${id}.mp3`;
-  if(curId!==al+id){audio.pause();audio.src=src;curId=al+id}else sync();
+  if(curId!==al+id){audio.pause();audio.src=src;curId=al+id}
   b.onclick=()=>{audio.paused?audio.play().catch(()=>{}):audio.pause()};
-  const tr=$("#track");tr.addEventListener("pointerdown",e=>{const r=tr.getBoundingClientRect();if(audio.duration)audio.currentTime=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*audio.duration});
+  const tr=$("#track"),seek=e=>{const r=tr.getBoundingClientRect();if(audio.duration)audio.currentTime=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*audio.duration};
+  tr.addEventListener("pointerdown",e=>{tr.setPointerCapture(e.pointerId);seek(e);tr.onpointermove=seek});
+  tr.addEventListener("pointerup",()=>{tr.onpointermove=null});
   sync();
 }
 function sync(){const b=$("#pbtn");if(!b||b.disabled)return;const p=audio.duration?audio.currentTime/audio.duration:0;
-  $("#pring").style.strokeDashoffset=C*(1-p);const f=$("#pfill");if(f)f.style.width=(p*100)+"%";
-  if($("#pcur"))$("#pcur").textContent=fmt(audio.currentTime);if($("#pdur"))$("#pdur").textContent=fmt(audio.duration);
-  $("#picon").setAttribute("d",audio.paused?"M24 20v18l14-9z":"M22 20h4.5v18H22zM31.5 20H36v18h-4.5z");
+  const g=b.closest(".glass");if(g)g.classList.toggle("on",audio.currentTime>0||!audio.paused);
+  $("#pfill").style.width=(p*100)+"%";$("#knob").style.left=(p*100)+"%";
+  $("#pcur").textContent=fmt(audio.currentTime);$("#pdur").textContent=fmt(audio.duration);$("#pdur0").textContent=fmt(audio.duration);
+  $("#picon").setAttribute("d",audio.paused?"M8 5v14l11-7z":"M7 5h3.5v14H7zM13.5 5H17v14h-3.5z");
   b.classList.toggle("breathe",audio.paused&&audio.currentTime===0);
   $("#plabel").textContent=audio.ended?t("again"):!audio.paused?t("playing"):audio.currentTime>0?t("paused"):t("listen")}
 ["play","pause","timeupdate","loadedmetadata","ended"].forEach(e=>audio.addEventListener(e,sync));
@@ -277,8 +296,6 @@ function render(keepScroll){
   if(id)wirePlayer(id);else{audio.pause();curId=null}
 }
 addEventListener("hashchange",()=>{if(location.hash.slice(1)!==lastH)render(false)});
-document.addEventListener("click",e=>{const a=e.target.closest("[data-go]");if(!a)return;e.preventDefault();const to=a.dataset.go;if(!to)return;
-  history.pushState(null,"","#"+to);render(false);const b=$("#pbtn");if(b&&!b.disabled)audio.play().catch(()=>{})});
 document.documentElement.lang=lang;render(false);
 </script>
 </body>
