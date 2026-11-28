@@ -166,6 +166,15 @@ details .prose p{font-size:18px;color:var(--soft)}
 .info{margin-top:40px}
 
 /* home */
+.splash{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 28px calc(32px + env(safe-area-inset-bottom));text-align:center;transition:opacity .5s var(--ease)}
+.splash.out{opacity:0;pointer-events:none}
+.splash .mark{height:84px;margin-bottom:22px}
+.splash h1{font-size:clamp(32px,9vw,44px);font-weight:400;line-height:1.1}
+.splash .q{margin:22px 0 34px;color:var(--gold);line-height:2}
+.splash .ls{display:flex;flex-direction:column;gap:14px;width:100%;max-width:320px}
+.splash .ls button{background:rgba(191,155,98,.06);border:1px solid var(--hair);color:var(--ink);border-radius:999px;padding:17px 20px;font-family:"Cormorant Garamond",Georgia,serif;font-size:22px;cursor:pointer;transition:background .2s,border-color .2s}
+.splash .ls button:active,.splash .ls button:hover{background:rgba(191,155,98,.18);border-color:var(--gold)}
+.splash .ls small{display:block;font-family:Montserrat,sans-serif;font-weight:300;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--mute);margin-top:4px}
 .home{text-align:center;padding-top:2vh}
 .home .mark{height:76px;margin:0 auto;display:block}
 .home h1{font-size:clamp(36px,10vw,50px);margin-top:18px}
@@ -309,7 +318,14 @@ function render(keepScroll){
   if(id)wirePlayer(id);else{audio.pause();curId=null}
 }
 addEventListener("hashchange",()=>{if(location.hash.slice(1)!==lastH)render(false)});
-document.documentElement.lang=lang;render(false);
+let saved=null;try{saved=localStorage.getItem("bx-lang")}catch(_){}
+if(saved){document.documentElement.lang=lang;render(false)}
+else{const sp=document.createElement("div");sp.className="splash";
+  sp.innerHTML=`<img class="mark" src="img/logo-white.png" alt=""><h1>Bukhari: Islamic Art</h1><div class="q caps">Tilni tanlang<br>Выберите язык<br>Choose your language</div>
+  <div class="ls"><button data-l="uz">O'zbekcha</button><button data-l="ru">Русский</button><button data-l="en">English</button></div>`;
+  document.body.appendChild(sp);document.body.style.overflow="hidden";
+  sp.querySelectorAll("button").forEach(b=>b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem("bx-lang",lang)}catch(_){};
+    document.documentElement.lang=lang;render(false);sp.classList.add("out");document.body.style.overflow="";setTimeout(()=>sp.remove(),600)})}
 </script>
 </body>
 </html>
