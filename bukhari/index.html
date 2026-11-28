@@ -120,7 +120,7 @@ details .prose p{font-size:18px;color:var(--soft)}
 .skip.off{opacity:.25;pointer-events:none}
 .glass .track{margin-top:8px}
 .glass .times{margin-top:-2px}
-.glass .times{align-items:center}.glass .times .plabel{color:var(--soft);font-size:9.5px}
+.glass .plabel{margin-top:8px;color:var(--soft);font-size:10px}
 .rooms{display:flex;justify-content:space-between;gap:8px;margin-top:8px;border-top:1px solid rgba(220,192,142,.18);padding-top:10px}
 .rooms a{flex:1;color:var(--soft);font-size:9.5px;letter-spacing:.12em;padding:6px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rooms a:first-child{text-align:left}.rooms a:last-child{text-align:right}.rooms a.c{text-align:center;color:var(--gold)}
@@ -153,7 +153,6 @@ details .prose p{font-size:18px;color:var(--soft)}
 .nxt .go b{display:block;font-weight:500;font-size:19px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .glass.done .go{animation:nudge 1.6s ease-in-out infinite}
 @keyframes nudge{50%{box-shadow:0 0 0 6px rgba(220,192,142,.22)}}
-.pill{background:rgba(0,0,0,.28)!important}
 /* exhibit buttons */
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
 .tiles>.caps{grid-column:1/-1;color:var(--gold);text-align:center;margin-bottom:4px}
@@ -223,15 +222,19 @@ function arch(img){return `<div class="arch-wrap fade"><div class="arch"><img sr
   <svg class="arch-line" viewBox="0 0 1 1" preserveAspectRatio="none"><path pathLength="1" d="M0,1 V.34 C0,.17 .3,.07 .5,0 C.7,.07 1,.17 1,.34 V1"/></svg></div>`}
 const alang=id=>(A[lang]&&A[lang][id])?lang:(A.ru&&A.ru[id])?"ru":(A.en&&A.en[id])?"en":(A.uz&&A.uz[id])?"uz":null;
 function player(id){const al=alang(id),has=!!al;
-  return `<button class="pill ${has?"breathe":"off"}" id="pbtn" ${has?"":"disabled"}><svg viewBox="0 0 24 24"><path id="picon" d="M8 5v14l11-7z"/></svg>
-   <span class="caps" id="plabel">${has?t("listen"):t("soon")}</span>${has&&al!==lang?`<span class="caps gold">${al.toUpperCase()}</span>`:""}<span class="caps pd" id="pdur0"></span></button>
+  return `<div class="ctrl"><button class="pbtn ${has?"breathe":"off"}" id="pbtn" ${has?"":"disabled"} aria-label="${t("listen")}">
+   <svg viewBox="0 0 58 58"><circle class="t" cx="29" cy="29" r="28"/><path class="i" id="picon" d="M24 20v18l14-9z"/></svg></button></div>
+   <div class="plabel caps"><span id="plabel">${has?t("listen"):t("soon")}</span>${has&&al!==lang?` <span class="gold">· ${al.toUpperCase()}</span>`:""} <span id="pdur0"></span></div>
    ${has?`<div class="seek" id="seek"><div class="track" id="track"><i id="pfill"></i><b id="knob"></b></div><div class="times"><span id="pcur">0:00</span><span id="pdur"></span></div></div>`:""}`}
 function lab(id){if(id==="intro")return {e:t("intro"),n:t("title")};const x=index[id];if(!x)return null;
   return x.kind==="room"?{e:t("room")(x.r.n),n:pick(x.r.name)}:{e:t("room")(x.r.n)+" · "+String(x.i+1).padStart(2,"0"),n:pick(x.w.title)}}
-function navRow(id){const k=SEQ.indexOf(id),pv=SEQ[k-1],nx=SEQ[k+1],L=nx&&lab(nx);
-  return `<div class="nxt">${pv?`<a class="back" href="#${pv}" aria-label="${t("prev")}"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>`:""}
-  ${nx?`<a class="go" id="go" href="#${nx}"><span><span class="caps">${t("nextl")} · ${esc(L.e)}</span><b>${esc(L.n)}</b></span><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a>`
-     :`<a class="go" href="#"><span><span class="caps">${t("nextl")}</span><b>${esc(t("all"))}</b></span><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a>`}</div>`}
+function navRow(id){let to,cap,name;
+  if(id==="intro"){const r=G.rooms[0];to=r.id;cap=t("next");name=pick(r.name)}
+  else{const x=index[id],r=x.r,nr=G.rooms[r.n];
+    if(x.kind==="work"&&r.works[x.i+1]){const w=r.works[x.i+1];to=w.id;cap=t("nextw");name=pick(w.title)}
+    else if(nr){to=nr.id;cap=t("next");name=pick(nr.name)}
+    else{to="";cap=t("all");name=t("title")}}
+  return `<div class="nxt"><a class="go" href="#${to}"><span><span class="caps">${esc(cap)}</span><b>${esc(name)}</b></span><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a></div>`}
 function hero(img,eyebrow,title,by,id,r,extra){return `<div class="hero">${arch(img)}<div class="glass fade" style="animation-delay:.25s">
   <span class="eyebrow caps">${eyebrow}</span><h1>${esc(title)}</h1>${by?`<div class="by">${esc(by)}</div>`:""}
   ${player(id)}${navRow(id)}</div></div>`}
@@ -288,8 +291,8 @@ function wirePlayer(id){
 function sync(){const b=$("#pbtn");if(!b||b.disabled)return;const p=audio.duration?audio.currentTime/audio.duration:0;
   const g=b.closest(".glass");if(g){g.classList.toggle("on",audio.currentTime>0||!audio.paused);g.classList.toggle("done",audio.ended)}
   $("#pfill").style.width=(p*100)+"%";$("#knob").style.left=(p*100)+"%";
-  $("#pcur").textContent=fmt(audio.currentTime);$("#pdur").textContent=fmt(audio.duration);$("#pdur0").textContent=fmt(audio.duration);
-  $("#picon").setAttribute("d",audio.paused?"M8 5v14l11-7z":"M7 5h3.5v14H7zM13.5 5H17v14h-3.5z");
+  $("#pcur").textContent=fmt(audio.currentTime);$("#pdur").textContent=fmt(audio.duration);$("#pdur0").textContent=audio.duration&&audio.currentTime===0&&audio.paused?"· "+fmt(audio.duration):"";
+  $("#picon").setAttribute("d",audio.paused?"M24 20v18l14-9z":"M22 20h4.5v18H22zM31.5 20H36v18h-4.5z");
   b.classList.toggle("breathe",audio.paused&&audio.currentTime===0);
   $("#plabel").textContent=audio.ended?t("again"):!audio.paused?t("playing"):audio.currentTime>0?t("paused"):t("listen")}
 ["play","pause","timeupdate","loadedmetadata","ended"].forEach(e=>audio.addEventListener(e,sync));
