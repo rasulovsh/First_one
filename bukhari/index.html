@@ -151,6 +151,7 @@ details .prose p{font-size:18px;color:var(--soft)}
 .nxt .go>span{min-width:0}
 .nxt .go .caps{display:block;font-size:9px;letter-spacing:.2em;color:rgba(18,14,8,.7);font-weight:400}
 .nxt .go b{display:block;font-weight:500;font-size:19px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.allb{text-align:center;margin:34px 0 10px}.allb a{display:inline-block;padding:14px 26px;border:1px solid var(--hair);border-radius:999px;color:var(--gold2)}
 .glass.done .go{animation:nudge 1.6s ease-in-out infinite}
 @keyframes nudge{50%{box-shadow:0 0 0 6px rgba(220,192,142,.22)}}
 /* exhibit buttons */
@@ -202,15 +203,15 @@ details .prose p{font-size:18px;color:var(--soft)}
 const G=window.GUIDE, A=window.AUDIO||{};
 const UI={
  uz:{guide:"Audiogid",room:n=>`${n}-XONA`,listen:"Tinglash",playing:"Tinglanmoqda",paused:"Pauza",again:"Yana tinglash",soon:"Audio tayyorlanmoqda",
-   works:"Xona asarlari",artists:"Sanʼatkorlar",transcript:"Audiogid matni",next:"Keyingi xona",back:"Xonaga qaytiş",all:"Barça xonalar",
+   works:"Xona asarlari",artists:"Sanʼatkorlar",transcript:"Audiogid matni",next:"Keyingi xona",back:"Xonaga qaytiş",resume:"Davom ettirish",all:"Barça xonalar",
    intro:"Kirish",nextw:"Keyingi asar",about:"Körgazma haqida",title:"Buxoriy: Islom sanʼati",tag:"Qalblarni boğlagan meros",tagEm:"meros",
    hint:"Xonaga kiraverişda yoki asar yonidagi QR-kodni skanerlang",inscr:"Yozuv",start:"Ekskursiyani boşlaş",nextl:"Keyingisi",prev:"Oldingi audio",nexta:"Keyingi audio",roomw:"Shu xona"},
  ru:{guide:"Аудиогид",room:n=>`ЗАЛ ${n}`,listen:"Слушать",playing:"Идёт рассказ",paused:"Пауза",again:"Послушать ещё раз",soon:"Аудио готовится",
-   works:"Работы зала",artists:"Художники",transcript:"Текст аудиогида",next:"Следующий зал",back:"Вернуться в зал",all:"Все залы",
+   works:"Работы зала",artists:"Художники",transcript:"Текст аудиогида",next:"Следующий зал",back:"Вернуться в зал",resume:"Продолжить",all:"Все залы",
    intro:"Вступление",nextw:"Следующая работа",about:"О выставке",title:"Бухари: исламское искусство",tag:"Соединяя сердца с наследием",tagEm:"наследием",
    hint:"Сканируйте QR-код у входа в зал или рядом с работой",inscr:"Надпись",start:"Начать экскурсию",nextl:"Далее",prev:"Предыдущая дорожка",nexta:"Следующая дорожка",roomw:"Этот зал"},
  en:{guide:"Audio guide",room:n=>`ROOM ${n}`,listen:"Listen",playing:"Now playing",paused:"Paused",again:"Listen again",soon:"Audio coming soon",
-   works:"Works in this room",artists:"Artists",transcript:"Audio transcript",next:"Next room",back:"Back to the room",all:"All rooms",
+   works:"Works in this room",artists:"Artists",transcript:"Audio transcript",next:"Next room",back:"Back to the room",resume:"Resume",all:"All rooms",
    intro:"Introduction",nextw:"Next work",about:"About the exhibition",title:"Bukhari: Islamic Art",tag:"Connecting heritage and hearts",tagEm:"hearts",
    hint:"Scan the QR code at the room entrance or next to a work",inscr:"Inscription",start:"Start the tour",nextl:"Next",prev:"Previous track",nexta:"Next track",roomw:"This room"}
 };
@@ -243,7 +244,8 @@ function navRow(id){let to,cap,name;
     if(x.kind==="work"&&r.works[x.i+1]){const w=r.works[x.i+1];to=w.id;cap=t("nextw");name=pick(w.title)}
     else if(nr){to=nr.id;cap=t("next");name=pick(nr.name)}
     else{to="";cap=t("all");name=t("title")}}
-  return `<div class="nxt"><a class="go" href="#${to}"><span><span class="caps">${esc(cap)}</span><b>${esc(name)}</b></span><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a></div>`}
+  const pi=SEQ.indexOf(id),pv=pi>0?SEQ[pi-1]:"";
+  return `<div class="nxt"><a class="back" href="#${pv}" aria-label="${esc(t("prev"))}"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a><a class="go" href="#${to}"><span><span class="caps">${esc(cap)}</span><b>${esc(name)}</b></span><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a></div>`}
 function hero(img,eyebrow,title,by,id,r,extra){return `<div class="hero">${arch(img)}<div class="glass fade" style="animation-delay:.25s">
   <span class="eyebrow caps">${eyebrow}</span><h1>${esc(title)}</h1>${by?`<div class="by">${esc(by)}</div>`:""}
   ${player(id)}${navRow(id)}</div></div>`}
@@ -289,21 +291,27 @@ const audio=$("#audio");let curId=null;
 const fmt=s=>isFinite(s)?Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0"):"";
 function wirePlayer(id){
   const b=$("#pbtn");if(!b||b.disabled)return;
-  const al=alang(id),src=`audio/${al}/${id}.mp3`;
-  if(curId!==al+id){audio.pause();audio.src=src;curId=al+id}
+  const al=alang(id),src=`audio/${al}/${id}.mp3?v=3`;
+  if(curId!==al+id){audio.pause();audio.src=src;curId=al+id;
+    const sp=getPos(curId);if(sp>3){audio.addEventListener("loadedmetadata",()=>{if(sp<audio.duration-3)audio.currentTime=sp;sync()},{once:true})}}
   b.onclick=()=>{audio.paused?audio.play().catch(()=>{}):audio.pause()};
   const tr=$("#track"),seek=e=>{const r=tr.getBoundingClientRect();if(audio.duration)audio.currentTime=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*audio.duration};
   tr.addEventListener("pointerdown",e=>{tr.setPointerCapture(e.pointerId);seek(e);tr.onpointermove=seek});
   tr.addEventListener("pointerup",()=>{tr.onpointermove=null});
   sync();
 }
+const PK="bx-pos";
+function getPos(k){try{return (JSON.parse(localStorage.getItem(PK)||"{}"))[k]||0}catch(_){return 0}}
+let lastSave=0;function savePos(force){if(!curId)return;const n=Date.now();if(!force&&n-lastSave<3000)return;lastSave=n;
+  try{const o=JSON.parse(localStorage.getItem(PK)||"{}");if(audio.ended||audio.currentTime<3)delete o[curId];else o[curId]=Math.floor(audio.currentTime);localStorage.setItem(PK,JSON.stringify(o))}catch(_){}}
+audio.addEventListener("timeupdate",()=>savePos(false));audio.addEventListener("pause",()=>savePos(true));audio.addEventListener("ended",()=>savePos(true));
 function sync(){const b=$("#pbtn");if(!b||b.disabled)return;const p=audio.duration?audio.currentTime/audio.duration:0;
   const g=b.closest(".glass");if(g){g.classList.toggle("on",audio.currentTime>0||!audio.paused);g.classList.toggle("done",audio.ended)}
   $("#pfill").style.width=(p*100)+"%";$("#knob").style.left=(p*100)+"%";
   $("#pcur").textContent=fmt(audio.currentTime);$("#pdur").textContent=fmt(audio.duration);$("#pdur0").textContent=audio.duration&&audio.currentTime===0&&audio.paused?"· "+fmt(audio.duration):"";
   $("#picon").setAttribute("d",audio.paused?"M24 20v18l14-9z":"M22 20h4.5v18H22zM31.5 20H36v18h-4.5z");
   b.classList.toggle("breathe",audio.paused&&audio.currentTime===0);
-  $("#plabel").textContent=audio.ended?t("again"):!audio.paused?t("playing"):audio.currentTime>0?t("paused"):t("listen")}
+  $("#plabel").textContent=audio.ended?t("again"):!audio.paused?t("playing"):audio.currentTime>0?t("resume")+" · "+fmt(audio.currentTime):t("listen")}
 ["play","pause","timeupdate","loadedmetadata","ended"].forEach(e=>audio.addEventListener(e,sync));
 
 let lastH=null;
@@ -313,6 +321,7 @@ function render(keepScroll){
   else if(x&&x.kind==="room"){html=vRoom(x.r);id=x.r.id;title=pick(x.r.name)}
   else if(x&&x.kind==="work"){html=vWork(x.r,x.w,x.i);id=x.w.id;title=pick(x.w.title)}
   else html=vHome();
+  if(h)html+=`<div class="allb fade"><a href="#" class="caps">☰ ${esc(t("all"))}</a></div>`;
   $("#app").innerHTML=html;document.title=title+" · Bukhari: Islamic Art";
   if(!keepScroll)window.scrollTo(0,0);
   if(id)wirePlayer(id);else{audio.pause();curId=null}
