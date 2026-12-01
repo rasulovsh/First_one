@@ -291,7 +291,7 @@ const audio=$("#audio");let curId=null;
 const fmt=s=>isFinite(s)?Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0"):"";
 function wirePlayer(id){
   const b=$("#pbtn");if(!b||b.disabled)return;
-  const al=alang(id),src=`audio/${al}/${id}.mp3?v=4`;
+  const al=alang(id),src=`audio/${al}/${id}.mp3?v=5`;
   if(curId!==al+id){audio.pause();audio.src=src;curId=al+id;
     const sp=getPos(curId);if(sp>3){audio.addEventListener("loadedmetadata",()=>{if(sp<audio.duration-3)audio.currentTime=sp;sync()},{once:true})}}
   b.onclick=()=>{audio.paused?audio.play().catch(()=>{}):audio.pause()};
