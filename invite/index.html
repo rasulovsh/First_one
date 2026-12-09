@@ -10,356 +10,402 @@
 <meta property="og:image" content="img/arch.jpg">
 <link rel="icon" href="img/logo-white.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#000;--ink:#f4efe6;--soft:#bdb5a6;--mute:#7d776d;--gold:#bf9b62;--gold2:#dcc08e;--hair:rgba(191,155,98,.3);--ease:cubic-bezier(.22,.61,.21,1)}
+:root{--ink:#f4efe6;--soft:#c9c1b1;--mute:#8a8376;--gold:#c9a46a;--gold2:#e2c793;--hair:rgba(201,164,106,.35);--ease:cubic-bezier(.22,.61,.21,1);--gap:56px;--in:20px}
+@media(min-width:900px){:root{--gap:88px}}
 *{box-sizing:border-box;margin:0;padding:0}
-html{background:#000;color:var(--ink);-webkit-text-size-adjust:100%}
-body{font-family:"Cormorant Garamond",Georgia,serif;font-size:19px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html{background:#000;color:var(--ink);-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-family:"Cormorant Garamond",Georgia,serif;font-size:19px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 body.locked{overflow:hidden;height:100vh}
-.caps{font-family:Montserrat,sans-serif;font-weight:300;text-transform:uppercase;letter-spacing:.28em;font-size:10.5px}
-.gold{color:var(--gold)}
-button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
-.demo{position:fixed;left:0;right:0;bottom:0;z-index:60;text-align:center;padding:6px 10px calc(6px + env(safe-area-inset-bottom));background:rgba(20,16,10,.92);color:var(--gold2);font-family:Montserrat,sans-serif;font-size:10px;letter-spacing:.14em;text-transform:uppercase;border-top:1px solid var(--hair)}
+.caps{font-family:Montserrat,sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.22em;font-size:12px}
+button,a{font:inherit;color:inherit;background:none;border:none;cursor:pointer;text-decoration:none}
+.demo{position:fixed;left:0;right:0;bottom:0;z-index:70;text-align:center;padding:5px 10px calc(5px + env(safe-area-inset-bottom));background:rgba(20,16,10,.95);color:var(--gold2);font-family:Montserrat,sans-serif;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;border-top:1px solid var(--hair)}
 
-/* language switch */
-.langs{position:fixed;top:calc(10px + env(safe-area-inset-top));right:12px;z-index:50;display:flex;gap:2px}
-.langs button{font-family:Montserrat,sans-serif;font-weight:300;font-size:11px;letter-spacing:.2em;color:var(--mute);padding:8px 6px}
+.top{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:calc(8px + env(safe-area-inset-top)) 14px 8px;transition:background .4s}
+.top.solid{background:rgba(0,0,0,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(201,164,106,.15)}
+.top .mini{width:26px;opacity:0;transition:opacity .4s}
+.top.solid .mini{opacity:1}
+.langs{display:flex;gap:2px}
+.langs button{font-family:Montserrat,sans-serif;font-weight:400;font-size:12px;letter-spacing:.18em;color:var(--mute);padding:8px 7px;min-height:40px}
 .langs button.on{color:var(--gold2)}
-.sound{position:fixed;top:calc(10px + env(safe-area-inset-top));left:12px;z-index:50;width:36px;height:36px;border:1px solid var(--hair);border-radius:50%;display:none;align-items:center;justify-content:center}
+.sound{width:38px;height:38px;border:1px solid var(--hair);border-radius:50%;display:none;align-items:center;justify-content:center;margin-left:6px}
 .sound svg{width:15px;height:15px;stroke:var(--gold2);fill:none;stroke-width:1.4}
 .sound.on .off{display:none}.sound:not(.on) .onw{display:none}
+.right{display:flex;align-items:center}
 
-/* cover */
-.cover{position:fixed;inset:0;z-index:40;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(54px + env(safe-area-inset-top)) 24px 60px;transition:opacity 1.4s var(--ease)}
+.cover{position:fixed;inset:0;z-index:60;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:calc(52px + env(safe-area-inset-top)) 24px calc(84px + env(safe-area-inset-bottom));transition:opacity 1.4s var(--ease)}
 .cover.gone{opacity:0;pointer-events:none}
-.archwrap{position:relative;width:min(70vw,330px);aspect-ratio:730/965;cursor:pointer}
-.archwrap .pic{position:absolute;inset:0;background:url(img/arch.jpg) center/cover;transition:transform 2.4s var(--ease),filter 2.4s var(--ease);filter:brightness(.55) saturate(.9)}
-.archwrap .veil{position:absolute;inset:0;background:radial-gradient(60% 45% at 50% 52%,rgba(0,0,0,.25),rgba(0,0,0,.82));transition:opacity 1.6s}
-.hadith{position:absolute;left:12%;right:12%;top:30%;text-align:center}
-.hadith .ar{font-family:Amiri,serif;font-size:clamp(19px,5.6vw,25px);line-height:1.9;color:#f6ead2;direction:rtl;text-shadow:0 2px 18px #000}
-.below{margin-top:22px;text-align:center;max-width:340px}
-.below .tr{font-style:italic;color:var(--soft);font-size:17px;line-height:1.5}
-.below .src{margin-top:10px;color:var(--gold)}
-.dear{margin-top:26px;font-size:24px;font-weight:300}
-.open{margin-top:22px;padding:13px 34px;border:1px solid var(--gold);color:var(--gold2);border-radius:40px;position:relative}
+.trust{position:absolute;top:calc(14px + env(safe-area-inset-top));left:16px;display:flex;align-items:center;gap:8px;color:var(--soft);font-family:Montserrat,sans-serif;font-size:10.5px;letter-spacing:.06em;max-width:64%;line-height:1.4}
+.trust svg{width:13px;height:13px;stroke:var(--gold2);fill:none;stroke-width:1.6;flex:none}
+.group{display:flex;flex-direction:column;align-items:center;width:100%;max-width:380px}
+.archwrap{position:relative;width:min(62vw,280px,38vh);aspect-ratio:730/965;cursor:pointer}
+.archwrap .pic{position:absolute;inset:0;background:url(img/arch.jpg) center/cover;transition:transform 2.4s var(--ease),filter 2.4s var(--ease);filter:brightness(.5) saturate(.9)}
+.archwrap .veil{position:absolute;inset:0;background:radial-gradient(60% 45% at 50% 42%,rgba(0,0,0,.2),rgba(0,0,0,.8));transition:opacity 1.6s}
+.hadith{position:absolute;left:11%;right:11%;top:22%;text-align:center}
+.hadith .ar{font-family:Amiri,serif;font-size:clamp(17px,5vw,23px);line-height:1.85;color:#f8ecd3;direction:rtl;text-shadow:0 2px 16px #000}
+.tr{margin-top:14px;font-style:italic;color:var(--soft);font-size:17px;line-height:1.45;text-align:center}
+.src{margin-top:6px;color:var(--gold);font-size:10.5px;text-align:center}
+.dear{margin-top:20px;font-size:25px;font-weight:400;text-align:center}
+.open{margin-top:18px;width:100%;max-width:320px;min-height:54px;border:1px solid var(--gold);background:rgba(201,164,106,.1);color:var(--gold2);border-radius:40px;position:relative}
 .open::after{content:"";position:absolute;inset:-6px;border-radius:44px;border:1px solid var(--hair);animation:br 3.4s ease-out infinite}
-@keyframes br{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.18)}}
-.cover.opening .archwrap .pic{transform:scale(3.2);filter:brightness(1.15) saturate(1.05)}
-.cover.opening .archwrap .veil,.cover.opening .hadith,.cover.opening .below{opacity:0;transition:opacity .9s}
-.glow{position:absolute;left:50%;top:55%;width:10px;height:10px;border-radius:50%;background:#fff3d6;box-shadow:0 0 80px 40px rgba(255,236,190,.55);transform:translate(-50%,-50%) scale(0);opacity:0;transition:transform 2.2s var(--ease),opacity 2.2s}
+@keyframes br{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.12)}}
+.cover.opening .archwrap .pic{transform:scale(3.2);filter:brightness(1.15)}
+.cover.opening .veil,.cover.opening .hadith,.cover.opening .after,.cover.opening .trust{opacity:0;transition:opacity .9s}
+.glow{position:absolute;left:50%;top:50%;width:10px;height:10px;border-radius:50%;background:#fff3d6;box-shadow:0 0 80px 40px rgba(255,236,190,.55);transform:translate(-50%,-50%) scale(0);opacity:0;transition:transform 2.2s var(--ease),opacity 2.2s}
 .cover.opening .glow{transform:translate(-50%,-50%) scale(60);opacity:1}
 
-/* main */
 main{opacity:0;transition:opacity 1.6s .4s}
 main.show{opacity:1}
-section{padding:84px 26px;max-width:560px;margin:0 auto;position:relative}
-section>.caps{display:block;text-align:center;color:var(--gold);margin-bottom:26px}
-.rib{height:64px;background:url(img/ribbons.jpg) left center/cover;opacity:.9;mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
-.rv{opacity:0;transform:translateY(18px);transition:opacity 1.2s var(--ease),transform 1.2s var(--ease)}
+section{padding:var(--gap) 24px;max-width:600px;margin:0 auto}
+.label{display:block;text-align:center;color:var(--gold);margin-bottom:var(--in)}
+.strip{height:28px;background:url(img/strip.jpg) center/cover;max-width:1200px;margin:0 auto}
+@media(min-width:900px){.strip{height:40px}}
+.rv{opacity:0;transform:translateY(16px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
 .rv.in{opacity:1;transform:none}
 
-.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;text-align:center;padding-top:90px}
-.hero img.logo{width:74px;margin:0 auto 34px;display:block}
-.hero h1{font-weight:300;font-size:clamp(46px,13vw,66px);line-height:1.02;letter-spacing:-.01em}
-.hero h1 i{font-weight:300}
-.hero .tag{margin-top:26px;color:var(--gold);line-height:2.1}
-.hero .arch-mini{width:150px;margin:44px auto 0;aspect-ratio:730/965;background:url(img/arch.jpg) center/cover;opacity:.95}
-.msg p{font-size:21px;text-align:center;margin-bottom:18px;font-weight:300}
-.msg .name{font-size:28px;font-weight:400;margin-bottom:24px}
-.msg .sig{margin-top:34px;color:var(--gold)}
+.hero{padding-top:calc(70px + env(safe-area-inset-top));text-align:center}
+.hero .logo{width:58px;display:block;margin:0 auto 24px}
+.archcard{position:relative;margin:0 auto;max-width:440px;border:1px solid var(--gold);border-radius:220px 220px 6px 6px;padding:72px 26px 34px;overflow:hidden;background:linear-gradient(180deg,rgba(60,42,24,.55),rgba(20,14,8,.9))}
+.archcard::before{content:"";position:absolute;inset:0;background:url(img/arch.jpg) center/cover;opacity:.16}
+.archcard>*{position:relative}
+.motto{color:var(--gold2);font-size:13px;letter-spacing:.24em;line-height:1.7}
+.archcard .name{font-size:27px;margin:20px 0 14px}
+.archcard p{font-size:19px;margin-bottom:12px;color:#efe7d8}
+.sig{margin-top:18px;color:var(--gold2);font-size:16px;font-style:italic}
+.brand{margin-top:26px;font-size:26px;font-weight:300;line-height:1.1}
 
-.details dl{border-top:1px solid var(--hair)}
-.details .row{display:flex;justify-content:space-between;gap:18px;padding:16px 2px;border-bottom:1px solid var(--hair)}
-.details dt{color:var(--mute)}
-.details dd{text-align:right;font-size:20px}
-.btns{display:flex;gap:10px;margin-top:26px;justify-content:center;flex-wrap:wrap}
-.btn{border:1px solid var(--hair);color:var(--gold2);border-radius:40px;padding:12px 20px;min-height:44px}
-.note{margin-top:22px;text-align:center;color:var(--mute);font-family:Montserrat,sans-serif;font-weight:300;font-size:11.5px;line-height:1.6}
-
-.prog{list-style:none;position:relative;padding-left:8px}
-.prog::before{content:"";position:absolute;left:27px;top:10px;bottom:10px;width:1px;background:var(--hair)}
-.prog li{display:flex;gap:18px;padding:12px 0;cursor:pointer}
-.prog .ic{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--hair);background:#000;display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
-.prog .ic svg{width:18px;height:18px;stroke:var(--gold2);fill:none;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
-.prog .t{font-family:Montserrat,sans-serif;font-weight:300;font-size:11px;color:var(--gold);letter-spacing:.12em}
+.prog{list-style:none}
+.prog li{display:flex;gap:16px;padding:14px 0;align-items:flex-start;position:relative}
+.prog li+li::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:url(img/strip.jpg) center/cover;opacity:.55}
+.prog .tm{flex:none;width:58px;font-family:Montserrat,sans-serif;font-size:14px;color:var(--gold2);padding-top:4px}
 .prog .h{font-size:22px;line-height:1.25}
-.prog .d{max-height:0;overflow:hidden;color:var(--soft);transition:max-height .6s var(--ease)}
-.prog li.open .d{max-height:120px}
+.prog .d{color:var(--soft);font-size:17px}
 
-.mind{text-align:center}
-.mind canvas{width:100%;aspect-ratio:4/3;display:block;border:1px solid var(--hair)}
-.mind .l1{font-size:24px;margin-top:24px;font-weight:300}
-.mind .ql{margin-top:16px;color:var(--mute);font-family:Montserrat,sans-serif;font-size:11.5px;text-decoration:underline;text-underline-offset:4px}
+.place{text-align:center}
+.place .big{font-size:24px}
+.place .sub{color:var(--soft)}
+.btns{display:flex;gap:10px;margin-top:var(--in);justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--hair);color:var(--gold2);border-radius:40px;padding:12px 20px;min-height:48px;font-family:Montserrat,sans-serif;font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase}
+.btn.solid{background:var(--gold);color:#000;border-color:var(--gold)}
+.note{margin-top:var(--in);text-align:center;color:var(--mute);font-family:Montserrat,sans-serif;font-size:12px;line-height:1.6}
 
-.credits{text-align:center;overflow:hidden}
-.credits h3{font-family:Montserrat,sans-serif;font-weight:300;text-transform:uppercase;letter-spacing:.26em;font-size:10.5px;color:var(--gold);margin:36px 0 14px}
-.credits .p{font-size:21px}.credits .r{color:var(--mute);font-size:16px;font-style:italic;margin-bottom:10px}
-.credits .tbc{color:var(--mute);font-style:italic}
-.partners img{width:100%;margin-top:14px;opacity:.95}
-
-.journey{text-align:center}
-.journey svg{width:100%;height:auto;margin:8px 0 26px}
-.journey .city{font-family:Montserrat,sans-serif;font-size:9.5px;letter-spacing:.2em;fill:var(--mute);text-transform:uppercase}
-.journey .city.now{fill:var(--gold2)}
-.journey .route{fill:none;stroke:var(--gold);stroke-width:1;stroke-dasharray:4 5}
-.journey p{font-size:21px;font-weight:300}
-
-.rsvp{text-align:center;padding-bottom:140px}
-.rsvp .q{font-size:26px;font-weight:300;margin-bottom:26px}
-.rsvp .yes{background:var(--gold);color:#000;border-color:var(--gold)}
-.card{display:none;margin:0 auto;max-width:340px;border:1px solid var(--gold);padding:34px 24px;position:relative}
+.rsvp{text-align:center}
+.rsvp .q{font-size:26px;margin-bottom:6px}
+.rsvp .by{color:var(--soft)}
+.rsvp .btns{flex-direction:column;align-items:stretch;max-width:320px;margin-left:auto;margin-right:auto}
+.card{display:none;margin:0 auto;max-width:340px;border:1px solid var(--gold);padding:30px 22px;position:relative}
 .card::before{content:"";position:absolute;inset:6px;border:1px solid var(--hair);pointer-events:none}
-.card .grp{display:inline-flex;align-items:center;gap:10px;margin:14px 0 22px;font-size:22px}
+.card .ty{font-size:26px}
+.card .grp{display:inline-flex;align-items:center;gap:10px;margin:12px 0 18px;font-size:20px}
 .card .grp i{width:14px;height:14px;border-radius:50%}
 #qr{background:#fff;padding:12px;display:inline-block}
 #qr img,#qr canvas{display:block;width:170px;height:170px}
-.card .hint{margin-top:16px;color:var(--soft)}
-.again{margin-top:20px;color:var(--mute);font-family:Montserrat,sans-serif;font-size:11px;text-decoration:underline;text-underline-offset:4px}
-.declined{display:none;font-size:22px;font-weight:300}
+.card .hint{margin-top:14px;color:var(--soft)}
+.declined{display:none;font-size:22px}
+.again{margin-top:18px;color:var(--mute);font-family:Montserrat,sans-serif;font-size:12px;text-decoration:underline;text-underline-offset:4px}
 
+.team{text-align:center}
+.team .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:22px;margin-top:var(--in)}
+.person .ph{width:92px;height:92px;border-radius:50%;margin:0 auto 10px;border:1px solid var(--gold);background:#1a140d center/cover;display:flex;align-items:center;justify-content:center;font-size:30px;color:var(--gold2)}
+.person .n{font-size:20px;line-height:1.2}
+.person .r{color:var(--mute);font-style:italic;font-size:16px}
+.sub2{color:var(--gold);margin-top:34px}
+
+.mind{text-align:center}
+.mindwrap{position:relative;aspect-ratio:16/9;border:1px solid var(--hair);overflow:hidden}
+.mindwrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.8)}
+.mindwrap canvas{position:absolute;inset:0;width:100%;height:100%}
+.mind .l1{font-size:23px;margin-top:var(--in)}
+
+.partners{text-align:center}
+.partners img{width:100%;max-width:820px}
+.ticker{position:fixed;left:0;right:0;bottom:calc(24px + env(safe-area-inset-bottom));z-index:45;height:34px;background:rgba(0,0,0,.9);border-top:1px solid rgba(201,164,106,.2);overflow:hidden;opacity:0;pointer-events:none;transition:opacity .5s}
+.ticker.on{opacity:1}
+.ticker .row{display:flex;height:100%;width:max-content;animation:tick 28s linear infinite}
+.ticker img{height:100%;padding:5px 0;margin-right:40px}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+.journey{text-align:center}
+.journey h2{font-weight:300;font-size:25px;line-height:1.3;margin-bottom:6px}
+.journey svg{width:100%;height:auto;margin:6px 0 var(--in)}
+.journey .city{font-family:Montserrat,sans-serif;font-size:10px;letter-spacing:.2em;fill:var(--mute);text-transform:uppercase}
+.journey .city.now{fill:var(--gold2)}
+.journey .route{fill:none;stroke:var(--gold);stroke-width:1;stroke-dasharray:4 5}
+.journey p{color:var(--soft)}
+
+.modal{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.82);display:none;align-items:flex-end;justify-content:center}
+.modal.on{display:flex}
+.sheet{background:#0d0a07;border:1px solid var(--hair);border-bottom:none;border-radius:18px 18px 0 0;width:100%;max-width:520px;padding:26px 22px calc(26px + env(safe-area-inset-bottom))}
+.sheet h3{font-weight:400;font-size:24px;margin-bottom:14px;text-align:center}
+.sheet input,.sheet select{width:100%;margin-bottom:10px;padding:13px 14px;background:#000;border:1px solid var(--hair);border-radius:10px;color:var(--ink);font-family:Montserrat,sans-serif;font-size:15px}
+.sheet .btn{width:100%;margin-top:6px}
+.sheet .ok{display:none;text-align:center;font-size:20px;padding:20px 0}
+.x{float:right;color:var(--mute);font-size:26px;line-height:1;padding:0 4px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body class="locked">
 
-<div class="langs"><button data-l="en">EN</button><button data-l="ru">RU</button><button data-l="uz">UZ</button></div>
-<button class="sound" id="sound" aria-label="Sound"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="onw" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9l5 6M21 9l-5 6"/></svg></button>
+<div class="top" id="top">
+  <img class="mini" src="img/logo-white.png" alt="">
+  <div class="right"><div class="langs"><button data-l="en">EN</button><button data-l="ru">RU</button><button data-l="uz">UZ</button></div>
+  <button class="sound" id="sound" aria-label="Sound"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="onw" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9l5 6M21 9l-5 6"/></svg></button></div>
+</div>
 
-<!-- 1. Closed arch -->
 <div class="cover" id="cover">
-  <div class="archwrap" id="arch">
-    <div class="pic"></div><div class="veil"></div>
-    <div class="hadith"><div class="ar">أَلَا وَإِنَّ فِي الْجَسَدِ مُضْغَةً<br>إِذَا صَلَحَتْ صَلَحَ الْجَسَدُ كُلُّهُ<br>… أَلَا وَهِيَ الْقَلْبُ</div></div>
-    <div class="glow"></div>
-  </div>
-  <div class="below">
-    <div class="tr" data-t="hadith"></div>
-    <div class="src caps" data-t="src"></div>
-    <div class="dear"><span data-t="dear"></span> <span class="gname"></span></div>
-    <button class="open caps" id="openBtn" data-t="open"></button>
+  <div class="trust"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span data-t="trust"></span></div>
+  <div class="group">
+    <div class="archwrap" id="arch">
+      <div class="pic"></div><div class="veil"></div>
+      <div class="hadith"><div class="ar">أَلَا وَإِنَّ فِي الْجَسَدِ مُضْغَةً<br>إِذَا صَلَحَتْ صَلَحَ الْجَسَدُ كُلُّهُ<br>أَلَا وَهِيَ الْقَلْبُ</div></div>
+      <div class="glow"></div>
+    </div>
+    <div class="after" style="width:100%;display:flex;flex-direction:column;align-items:center">
+      <div class="tr" data-t="hadith"></div>
+      <div class="src caps" data-t="src"></div>
+      <div class="dear" data-g="dear"></div>
+      <button class="open caps" id="openBtn" data-t="open"></button>
+    </div>
   </div>
 </div>
 
 <main id="main">
-  <!-- 2. Banner + invitation -->
   <section class="hero">
     <img class="logo rv" src="img/logo-white.png" alt="Bukhari Islamic Art Exhibition">
-    <h1 class="rv">Qalblarni<br>boğlagan<br><i>meros</i></h1>
-    <div class="tag caps rv" data-t="tagline"></div>
-    <div class="arch-mini rv"></div>
-  </section>
-  <div class="rib"></div>
-  <section class="msg">
-    <p class="name rv"><span data-t="dear"></span> <span class="gname"></span>,</p>
-    <p class="rv" data-t="inv1"></p>
-    <p class="rv" data-t="inv2"></p>
-    <p class="rv" data-t="inv3"></p>
-    <div class="sig caps rv">Bukhari Creative Group</div>
-  </section>
-
-  <!-- 3. Details -->
-  <section class="details">
-    <span class="caps" data-t="s_details"></span>
-    <dl class="rv">
-      <div class="row"><dt data-t="l_date"></dt><dd data-t="date"></dd></div>
-      <div class="row"><dt data-t="l_time"></dt><dd data-t="time"></dd></div>
-      <div class="row"><dt data-t="l_venue"></dt><dd data-t="venue"></dd></div>
-      <div class="row"><dt data-t="l_confirm"></dt><dd data-t="confirm"></dd></div>
-    </dl>
-    <div class="btns rv">
-      <button class="btn caps" id="cal" data-t="b_cal"></button>
-      <a class="btn caps" href="https://yandex.uz/maps/?text=Tashkent%20City%20Mall" target="_blank" rel="noopener" data-t="b_map"></a>
+    <div class="archcard rv">
+      <div class="motto caps" data-t="tagline"></div>
+      <div class="name" data-g="dear"></div>
+      <p data-t="inv1"></p>
+      <p data-t="inv2"></p>
+      <p data-t="inv3"></p>
+      <div class="sig" data-t="sig"></div>
     </div>
-    <p class="note rv" data-t="analytics"></p>
+    <div class="brand rv">Qalblarni boğlagan <i>meros</i></div>
   </section>
-  <div class="rib"></div>
+  <div class="strip"></div>
 
-  <!-- 4. Programme -->
   <section>
-    <span class="caps" data-t="s_prog"></span>
+    <span class="label caps" data-t="s_prog"></span>
+    <div class="note" style="margin:0 0 var(--in)" data-t="date"></div>
     <ol class="prog" id="prog"></ol>
   </section>
 
-  <!-- 5. Exhibition Mind -->
-  <section class="mind">
-    <span class="caps">Exhibition Mind</span>
-    <canvas id="mind" width="800" height="600" class="rv"></canvas>
-    <p class="l1 rv" data-t="mind"></p>
-    <button class="ql rv" data-t="preview" onclick="alert('Prototype: a short form (name, organisation, email) opens here.')"></button>
+  <section class="place" style="padding-top:0">
+    <span class="label caps" data-t="s_place"></span>
+    <div class="big" data-t="venue"></div>
+    <div class="sub" data-t="entrance"></div>
+    <div class="btns">
+      <button class="btn" id="cal" data-t="b_cal"></button>
+      <a class="btn" href="https://yandex.uz/maps/?text=Tashkent%20City%20Mall" target="_blank" rel="noopener" data-t="b_map"></a>
+    </div>
   </section>
-  <div class="rib"></div>
+  <div class="strip"></div>
 
-  <!-- 6. Team and partners -->
-  <section class="credits">
-    <span class="caps" data-t="s_team"></span>
-    <h3 data-t="c1"></h3><p class="tbc" data-t="tbc"></p>
-    <h3 data-t="c2"></h3>
-    <p class="p">Sevara Ibrokhim</p><p class="r" data-t="r_sev"></p>
-    <p class="p">Sharof</p><p class="r" data-t="r_tbc"></p>
-    <p class="p">Zaytuna Saydullaeva</p><p class="r" data-t="r_tbc"></p>
-    <h3 data-t="c3"></h3><p class="tbc" data-t="tbc"></p>
-    <h3 data-t="c4"></h3>
-    <div class="partners"><img src="img/partners.jpg" alt="Partners"></div>
+  <section class="rsvp" id="rsvp">
+    <span class="label caps" data-t="s_rsvp"></span>
+    <div id="ask">
+      <p class="q" data-g="dear"></p>
+      <p class="by" data-t="confirm"></p>
+      <div class="btns">
+        <button class="btn solid" data-a="yes" data-t="b_yes"></button>
+        <button class="btn" data-a="plus" data-t="b_plus" id="plusBtn"></button>
+        <button class="btn" data-a="no" data-t="b_no"></button>
+      </div>
+    </div>
+    <div class="card" id="card">
+      <div class="ty" data-t="thanks"></div>
+      <div class="grp"><i id="gdot"></i><span id="gname"></span></div><br>
+      <div id="qr"></div>
+      <p class="hint" data-t="showqr"></p>
+      <div class="btns"><button class="btn" data-t="b_cal" onclick="document.getElementById('cal').click()"></button></div>
+    </div>
+    <p class="declined" id="declined" data-t="declined"></p>
+    <button class="again" id="again" style="display:none" data-t="change"></button>
+  </section>
+  <div class="strip"></div>
+
+  <section class="team">
+    <span class="label caps" data-t="s_team"></span>
+    <div class="caps sub2" style="margin-top:0" data-t="c2"></div>
+    <div class="grid" id="teamB"></div>
+    <div class="caps sub2" data-t="c3"></div>
+    <div class="grid" id="teamM"></div>
   </section>
 
-  <!-- 7. Journey -->
-  <section class="journey">
-    <span class="caps" data-t="s_journey"></span>
-    <svg viewBox="0 0 360 200" class="rv" aria-hidden="true">
+  <section class="mind" style="padding-top:0">
+    <span class="label caps">Exhibition Mind</span>
+    <div class="mindwrap rv"><img src="img/hall.jpg" alt=""><canvas id="mind" width="1200" height="675"></canvas></div>
+    <p class="l1" data-t="mind"></p>
+    <div class="btns"><button class="btn" data-form="preview" data-t="preview"></button></div>
+  </section>
+  <div class="strip"></div>
+
+  <section class="partners" id="partners">
+    <span class="label caps" data-t="c4"></span>
+    <img src="img/partners.jpg" alt="Partners">
+  </section>
+
+  <section class="journey" style="padding-top:0">
+    <h2 data-t="j_head"></h2>
+    <svg viewBox="0 0 360 200" aria-hidden="true">
       <path class="route" d="M300 80 C 250 40, 170 40, 130 70 M300 80 C 260 140, 200 150, 170 140 M130 70 C 90 60, 60 50, 40 50"/>
-      <circle cx="300" cy="80" r="5" fill="#dcc08e"/><circle cx="300" cy="80" r="11" fill="none" stroke="#bf9b62" stroke-width=".7"/>
-      <circle cx="130" cy="70" r="4" fill="none" stroke="#bf9b62"/><circle cx="170" cy="140" r="4" fill="none" stroke="#bf9b62"/><circle cx="40" cy="50" r="4" fill="none" stroke="#bf9b62"/>
+      <circle cx="300" cy="80" r="5" fill="#e2c793"/><circle cx="300" cy="80" r="11" fill="none" stroke="#c9a46a" stroke-width=".7"/>
+      <circle cx="130" cy="70" r="4" fill="none" stroke="#c9a46a"/><circle cx="170" cy="140" r="4" fill="none" stroke="#c9a46a"/><circle cx="40" cy="50" r="4" fill="none" stroke="#c9a46a"/>
       <text class="city now" x="300" y="108" text-anchor="middle">Tashkent</text>
       <text class="city" x="130" y="92" text-anchor="middle">Istanbul</text>
       <text class="city" x="170" y="162" text-anchor="middle">Doha</text>
       <text class="city" x="40" y="38" text-anchor="middle">London</text>
     </svg>
-    <p class="rv" data-t="journey"></p>
-    <div class="btns rv"><button class="btn caps" data-t="b_found" onclick="alert('Prototype: the same private-preview form opens here.')"></button></div>
-  </section>
-  <div class="rib"></div>
-
-  <!-- 8. RSVP -->
-  <section class="rsvp" id="rsvp">
-    <span class="caps" data-t="s_rsvp"></span>
-    <div id="ask">
-      <p class="q"><span data-t="dear"></span> <span class="gname"></span></p>
-      <div class="btns"><button class="btn caps yes" id="yes" data-t="b_yes"></button><button class="btn caps" id="no" data-t="b_no"></button></div>
-    </div>
-    <div class="card" id="card">
-      <div class="caps gold" data-t="thanks"></div>
-      <div class="grp"><i id="gdot"></i><span id="gname"></span></div><br>
-      <div id="qr"></div>
-      <p class="hint" data-t="showqr"></p>
-    </div>
-    <p class="declined" id="declined" data-t="declined"></p>
-    <button class="again" id="again" style="display:none" data-t="change"></button>
+    <p data-t="journey"></p>
+    <div class="btns"><button class="btn solid" data-form="partner" data-t="b_found"></button></div>
   </section>
 </main>
+
+<div class="ticker" id="ticker"><div class="row"><img src="img/partners.jpg" alt=""><img src="img/partners.jpg" alt=""><img src="img/partners.jpg" alt=""><img src="img/partners.jpg" alt=""></div></div>
+
+<div class="modal" id="modal"><div class="sheet">
+  <button class="x" onclick="closeForm()" aria-label="Close">×</button>
+  <h3 id="ftitle"></h3>
+  <form id="form" onsubmit="return sendForm(event)">
+    <input required data-p="f_name">
+    <input required data-p="f_org">
+    <input required data-p="f_contact">
+    <select id="fcountry"><option>Istanbul</option><option>Doha</option><option>London</option><option data-t="f_other"></option></select>
+    <button class="btn solid" data-t="f_send"></button>
+  </form>
+  <div class="ok" data-t="f_ok"></div>
+</div></div>
 
 <div class="demo" data-t="demo"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 const T={
-en:{hadith:"In the body there is a piece of flesh: when it is sound, the whole body is sound. Truly, it is the heart.",src:"Narrated in Sahih al-Bukhari, 52",dear:"Dear",guest:"Guest",open:"Open",tagline:"Connecting heritage and hearts",
+en:{trust:"Personal invitation from Bukhari Creative Group · no sign-up, no payment",hadith:"In the body there is a piece of flesh: when it is sound, the whole body is sound. Truly, it is the heart.",src:"Sahih al-Bukhari, 52",dear_m:"Dear",dear_f:"Dear",guest:"Guest",open:"Open the invitation",tagline:"Connecting heritage and hearts",
 inv1:"With open hearts, Bukhari Creative Group is pleased to invite you to the Grand Opening of the Bukhari Immersive Exhibition at Tashkent City Mall.",
 inv2:"An evening to step inside a heritage that shaped the world — through light, sound and story — and to share it with the people who make it possible.",
-inv3:"We would be honoured by your presence.",s_details:"The evening",l_date:"Date",l_time:"Time",l_venue:"Venue",l_confirm:"Please confirm by",
-date:"Tuesday, 15 December 2026",time:"18:30 arrival · 19:00 opening",venue:"Tashkent City Mall, 2nd floor",confirm:"12 December",
-b_cal:"Add to calendar",b_map:"How to get there",analytics:"Anonymous visitor analytics are active in the halls.",s_prog:"Programme",
-prog:[["18:30","Welcome","Coffee, greetings and first glimpses"],["19:00","Opening words","The organisers share the values behind the exhibition"],["19:15","Connecting hearts","Our partners on why their values meet ours"],["19:35","The Grand Tour","Walk through the immersive halls in small groups"],["","Meet the Exhibition Mind","See how the exhibition feels what you feel"],["20:30","The Mind, revealed","Everyone gathers back for a short presentation"],["20:45","Music and the auction","An instrumental performance, followed by an auction"]],
-mind:"This exhibition feels what you feel. Meet the Exhibition Mind — live on the night.",preview:"For partners and investors: request a private preview",
-s_team:"With gratitude",c1:"Created by the art team of the Bukhari Immersive Exhibition",c2:"Powered by the Bukhari team",c3:"Powered by the Immersive Mind team",c4:"Partners",tbc:"Names to follow",r_sev:"Founder, Bukhari Creative Group",r_tbc:"Title to follow",
-s_journey:"The journey continues",journey:"Tashkent is the first chapter. Istanbul, Doha and London are next — and we are inviting a small circle of partners to travel with us.",b_found:"Become a founding partner of the journey",
-s_rsvp:"Will you join us?",b_yes:"I'll be there",b_no:"I can't make it",thanks:"Thank you",showqr:"Show this QR code at the entrance.",group:" group",declined:"Thank you for letting us know. We hope to welcome you another time.",change:"Change my answer",
-demo:"Prototype · names, groups and RSVP are demo data"},
-ru:{hadith:"Поистине, в теле есть кусочек плоти: если он здоров, здорово и всё тело. Поистине, это сердце.",src:"Передано в «Сахих» аль-Бухари, 52",dear:"Уважаемый(ая)",guest:"гость",open:"Открыть",tagline:"Соединяя сердца с наследием",
+inv3:"We would be honoured by your presence.",sig:"With respect, the Bukhari Creative Group team",
+s_prog:"Programme",date:"Tuesday, 15 December 2026",
+prog:[["18:30","Arrival","Coffee, greetings and first glimpses"],["19:00","Opening words","The organisers share the values behind the exhibition"],["19:15","Connecting hearts","Our partners on why their values meet ours"],["19:35","The Grand Tour","The immersive halls in small groups"],["20:30","Exhibition Mind","A short presentation for all guests"],["20:45","Music and the auction","An instrumental performance, followed by an auction"]],
+s_place:"Venue",venue:"Tashkent City Mall, 2nd floor",entrance:"Entrance and parking details to follow",b_cal:"Add to calendar",b_map:"How to get there",
+s_rsvp:"Will you join us?",confirm:"Please reply by 12 December",b_yes:"I'll be there",b_plus:"I'll be there +1",b_no:"I can't make it",thanks:"Thank you",showqr:"Show this QR code at the entrance.",group:" group",declined:"Thank you for letting us know. We hope to welcome you another time.",change:"Change my answer",
+s_team:"The team",c2:"Bukhari team",c3:"Immersive Mind team",
+mind:"This exhibition feels what you feel. Meet the Exhibition Mind — live on the night.",preview:"Request a private presentation",c4:"Partners",
+j_head:"Join our partner network in the next countries",journey:"Tashkent is the first chapter. Istanbul, Doha and London are next.",b_found:"Become a partner",
+f_partner:"Become a partner",f_preview:"Private presentation",f_name:"Your name",f_org:"Company",f_contact:"Phone or email",f_other:"Other",f_send:"Send",f_ok:"Thank you. We will contact you within 48 hours.",
+demo:"Prototype · names, groups and replies are demo data"},
+ru:{trust:"Персональное приглашение от Bukhari Creative Group · без регистрации и оплаты",hadith:"Поистине, в теле есть кусочек плоти: если он здоров, здорово и всё тело. Поистине, это сердце.",src:"«Сахих» аль-Бухари, 52",dear_m:"Уважаемый",dear_f:"Уважаемая",guest:"гость",open:"Открыть приглашение",tagline:"Соединяя сердца с наследием",
 inv1:"С открытым сердцем Bukhari Creative Group имеет честь пригласить Вас на торжественное открытие Bukhari Immersive Exhibition в Tashkent City Mall.",
 inv2:"Вечер, когда можно войти внутрь наследия, изменившего мир, через свет, звук и историю, и разделить его с теми, кто делает это возможным.",
-inv3:"Будем искренне рады видеть Вас.",s_details:"Вечер",l_date:"Дата",l_time:"Время",l_venue:"Место",l_confirm:"Просим подтвердить до",
-date:"Вторник, 15 декабря 2026 года",time:"18:30 сбор гостей · 19:00 открытие",venue:"Tashkent City Mall, 2-й этаж",confirm:"12 декабря",
-b_cal:"Добавить в календарь",b_map:"Как добраться",analytics:"В залах работает анонимная аналитика посетителей.",s_prog:"Программа",
-prog:[["18:30","Встреча гостей","Кофе, знакомства и первые впечатления"],["19:00","Вступительное слово","Ценности, на которых построена выставка"],["19:15","Соединяя сердца","Партнёры о том, почему наши ценности совпадают"],["19:35","Большая экскурсия","Иммерсивные залы небольшими группами"],["","Знакомство с Exhibition Mind","Как выставка чувствует то же, что и вы"],["20:30","Exhibition Mind","Презентация для всех гостей"],["20:45","Музыка и аукцион","Инструментальное выступление и аукцион"]],
-mind:"Эта выставка чувствует то же, что и вы. Познакомьтесь с Exhibition Mind вживую в этот вечер.",preview:"Для партнёров и инвесторов: запросить закрытую презентацию",
-s_team:"С благодарностью",c1:"Создано арт-командой Bukhari Immersive Exhibition",c2:"При поддержке команды Bukhari",c3:"При поддержке команды Immersive Mind",c4:"Партнёры",tbc:"Имена уточняются",r_sev:"Основатель, Bukhari Creative Group",r_tbc:"Должность уточняется",
-s_journey:"Путешествие продолжается",journey:"Ташкент — первая глава. Дальше Стамбул, Доха и Лондон, и мы приглашаем небольшой круг партнёров пройти этот путь вместе с нами.",b_found:"Стать партнёром-основателем",
-s_rsvp:"Вы будете с нами?",b_yes:"Я приду",b_no:"Не смогу прийти",thanks:"Спасибо",showqr:"Покажите этот QR-код на входе.",group:"",declined:"Спасибо, что сообщили. Надеемся увидеть Вас в другой раз.",change:"Изменить ответ",
+inv3:"Будем искренне рады видеть Вас.",sig:"С уважением, команда Bukhari Creative Group",
+s_prog:"Программа",date:"Вторник, 15 декабря 2026 года",
+prog:[["18:30","Сбор гостей","Кофе, знакомства и первые впечатления"],["19:00","Вступительное слово","Ценности, на которых построена выставка"],["19:15","Соединяя сердца","Партнёры о том, почему наши ценности совпадают"],["19:35","Большая экскурсия","Иммерсивные залы небольшими группами"],["20:30","Exhibition Mind","Короткая презентация для всех гостей"],["20:45","Музыка и аукцион","Инструментальное выступление и аукцион"]],
+s_place:"Место",venue:"Tashkent City Mall, 2-й этаж",entrance:"Вход и парковка будут уточнены",b_cal:"В календарь",b_map:"Как добраться",
+s_rsvp:"Вы будете с нами?",confirm:"Просим ответить до 12 декабря",b_yes:"Приду",b_plus:"Приду +1",b_no:"Не смогу",thanks:"Спасибо",showqr:"Покажите этот QR-код на входе.",group:"",declined:"Спасибо, что сообщили. Надеемся увидеть Вас в другой раз.",change:"Изменить ответ",
+s_team:"Команда",c2:"Команда Bukhari",c3:"Команда Immersive Mind",
+mind:"Эта выставка чувствует то же, что и вы. Познакомьтесь с Exhibition Mind вживую в этот вечер.",preview:"Запросить закрытую презентацию",c4:"Партнёры",
+j_head:"Приглашаем присоединиться к сети наших партнёров в следующих странах",journey:"Ташкент — первая глава. Дальше Стамбул, Доха и Лондон.",b_found:"Стать партнёром",
+f_partner:"Стать партнёром",f_preview:"Закрытая презентация",f_name:"Ваше имя",f_org:"Компания",f_contact:"Телефон или email",f_other:"Другая страна",f_send:"Отправить",f_ok:"Спасибо. Мы свяжемся с вами в течение 48 часов.",
 demo:"Прототип · имена, группы и ответы демонстрационные"},
-uz:{hadith:"Ogoh boʻlingiz, jasadda bir parcha goʻsht bor: u sogʻlom boʻlsa, butun jasad sogʻlom boʻladi. Ogoh boʻlingiz, u qalbdir.",src:"Sahih al-Buxoriy, 52",dear:"Hurmatli",guest:"mehmon",open:"Ochish",tagline:"Qalblarni bogʻlagan meros",
+uz:{trust:"Bukhari Creative Group shaxsiy taklifnomasi · roʻyxatdan oʻtish va toʻlovsiz",hadith:"Ogoh boʻlingiz, jasadda bir parcha goʻsht bor: u sogʻlom boʻlsa, butun jasad sogʻlom boʻladi. Ogoh boʻlingiz, u qalbdir.",src:"Sahih al-Buxoriy, 52",dear_m:"Hurmatli",dear_f:"Hurmatli",guest:"mehmon",open:"Taklifnomani ochish",tagline:"Qalblarni bogʻlagan meros",
 inv1:"Bukhari Creative Group sizni Tashkent City Mall’dagi Bukhari Immersive Exhibition koʻrgazmasining tantanali ochilishiga ochiq qalb bilan taklif etadi.",
 inv2:"Bu oqshom dunyoni oʻzgartirgan merosga nur, ovoz va hikoya orqali kirib borasiz va uni shu ishni roʻyobga chiqarayotgan insonlar bilan baham koʻrasiz.",
-inv3:"Sizni koʻrishdan mamnun boʻlamiz.",s_details:"Oqshom",l_date:"Sana",l_time:"Vaqt",l_venue:"Manzil",l_confirm:"Ishtirokni tasdiqlang",
-date:"Seshanba, 2026-yil 15-dekabr",time:"18:30 mehmonlar yigʻilishi · 19:00 ochilish",venue:"Tashkent City Mall, 2-qavat",confirm:"12-dekabrgacha",
-b_cal:"Kalendarga qoʻshish",b_map:"Qanday borish mumkin",analytics:"Zallarda tashrif buyuruvchilarning anonim tahlili ishlaydi.",s_prog:"Dastur",
-prog:[["18:30","Mehmonlarni kutib olish","Qahva, tanishuv va ilk taassurotlar"],["19:00","Kirish soʻzi","Koʻrgazma tayangan qadriyatlar haqida"],["19:15","Qalblarni bogʻlab","Hamkorlar qadriyatlarimiz nega mos kelishi haqida"],["19:35","Katta ekskursiya","Immersiv zallar kichik guruhlarda"],["","Exhibition Mind bilan tanishuv","Koʻrgazma siz his qilgan narsani qanday his qiladi"],["20:30","Exhibition Mind taqdimoti","Barcha mehmonlar uchun qisqa taqdimot"],["20:45","Musiqa va auksion","Cholgʻu ijrosi va auksion"]],
-mind:"Bu koʻrgazma siz his qilgan narsani his qiladi. Exhibition Mind bilan shu oqshom jonli tanishing.",preview:"Hamkor va investorlar uchun: yopiq taqdimotga yozilish",
-s_team:"Minnatdorchilik bilan",c1:"Bukhari Immersive Exhibition art jamoasi tomonidan yaratildi",c2:"Bukhari jamoasi koʻmagida",c3:"Immersive Mind jamoasi koʻmagida",c4:"Hamkorlar",tbc:"Ismlar aniqlashtirilmoqda",r_sev:"Asoschi, Bukhari Creative Group",r_tbc:"Lavozimi aniqlashtirilmoqda",
-s_journey:"Sayohat davom etadi",journey:"Toshkent birinchi bob. Keyingisi Istanbul, Doha va London. Bu yoʻlni biz bilan birga bosib oʻtishga kichik hamkorlar doirasini taklif qilamiz.",b_found:"Asoschi hamkor boʻlish",
-s_rsvp:"Biz bilan boʻlasizmi?",b_yes:"Albatta kelaman",b_no:"Kela olmayman",thanks:"Rahmat",showqr:"Kirishda shu QR kodni koʻrsating.",group:" guruh",declined:"Xabar berganingiz uchun rahmat. Sizni boshqa safar kutib qolamiz.",change:"Javobni oʻzgartirish",
+inv3:"Sizni koʻrishdan mamnun boʻlamiz.",sig:"Hurmat bilan, Bukhari Creative Group jamoasi",
+s_prog:"Dastur",date:"Seshanba, 2026-yil 15-dekabr",
+prog:[["18:30","Mehmonlar yigʻilishi","Qahva, tanishuv va ilk taassurotlar"],["19:00","Kirish soʻzi","Koʻrgazma tayangan qadriyatlar haqida"],["19:15","Qalblarni bogʻlab","Hamkorlar qadriyatlarimiz nega mos kelishi haqida"],["19:35","Katta ekskursiya","Immersiv zallar kichik guruhlarda"],["20:30","Exhibition Mind","Barcha mehmonlar uchun qisqa taqdimot"],["20:45","Musiqa va auksion","Cholgʻu ijrosi va auksion"]],
+s_place:"Manzil",venue:"Tashkent City Mall, 2-qavat",entrance:"Kirish va avtoturargoh keyinroq aniqlanadi",b_cal:"Kalendarga",b_map:"Qanday borish mumkin",
+s_rsvp:"Biz bilan boʻlasizmi?",confirm:"Iltimos, 12-dekabrgacha javob bering",b_yes:"Kelaman",b_plus:"Kelaman +1",b_no:"Kela olmayman",thanks:"Rahmat",showqr:"Kirishda shu QR kodni koʻrsating.",group:" guruh",declined:"Xabar berganingiz uchun rahmat. Sizni boshqa safar kutib qolamiz.",change:"Javobni oʻzgartirish",
+s_team:"Jamoa",c2:"Bukhari jamoasi",c3:"Immersive Mind jamoasi",
+mind:"Bu koʻrgazma siz his qilgan narsani his qiladi. Exhibition Mind bilan shu oqshom jonli tanishing.",preview:"Yopiq taqdimotga yozilish",c4:"Hamkorlar",
+j_head:"Keyingi mamlakatlardagi hamkorlarimiz tarmogʻiga qoʻshilishga taklif qilamiz",journey:"Toshkent birinchi bob. Keyingisi Istanbul, Doha va London.",b_found:"Hamkor boʻlish",
+f_partner:"Hamkor boʻlish",f_preview:"Yopiq taqdimot",f_name:"Ismingiz",f_org:"Kompaniya",f_contact:"Telefon yoki email",f_other:"Boshqa mamlakat",f_send:"Yuborish",f_ok:"Rahmat. 48 soat ichida siz bilan bogʻlanamiz.",
 demo:"Prototip · ismlar, guruhlar va javoblar namuna uchun"}};
+const TEAM_B=[["Sevara Ibrokhim",{en:"Founder, Bukhari Creative Group",ru:"Основатель, Bukhari Creative Group",uz:"Asoschi, Bukhari Creative Group"}],["Sharof",null],["Zaytuna Saydullaeva",null]];
+const TEAM_M=[];
 const GROUPS={turquoise:["#3fb8af",{en:"Turquoise",ru:"Бирюзовая",uz:"Firuza"}],saffron:["#e0a030",{en:"Saffron",ru:"Шафрановая",uz:"Zaʼfaron"}],indigo:["#4b5fb8",{en:"Indigo",ru:"Индиго",uz:"Indigo"}],ruby:["#b8323c",{en:"Ruby",ru:"Рубиновая",uz:"Yoqut"}]};
-const ICONS=['<path d="M6 20V10a6 6 0 0 1 12 0v10M4 20h16"/>','<path d="M4 18c4-1 6-4 8-8M20 18c-4-1-6-4-8-8M12 10V5"/>','<path d="M8 20c-2 0-3-2-2-4s3-2 3-5-1-4-1-5M16 18c2 0 3-2 2-4s-3-2-3-5 1-4 1-5"/>','<path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.5"/>','<circle cx="12" cy="12" r="8"/><path d="M8 12h8M12 8v8"/>','<path d="M9 18V6l10-2v12"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="16" r="2"/>','<path d="M14 4l6 6-3 3-6-6zM11 7l-7 7 3 3 7-7M4 20h9"/>'];
 
 const qs=new URLSearchParams(location.search);
-const token=qs.get('t')||'demo';
-const guestName=qs.get('n');
+const token=qs.get('t')||'demo',guestName=qs.get('n'),sex=(qs.get('s')||'m').toLowerCase()==='f'?'f':'m',plusAllowed=qs.get('p')!=='0';
 const groupKey=(qs.get('g')||'turquoise').toLowerCase();
-let L=qs.get('l')||localStorage.getItem('inv_lang')||(navigator.language||'en').slice(0,2);
-if(!T[L])L='en';
-const KEY='inv_rsvp_'+token;
+let L=qs.get('l')||localStorage.getItem('inv_lang')||(navigator.language||'en').slice(0,2);if(!T[L])L='en';
+const KEY='inv_rsvp_'+token;let formType='partner';
 
+function dear(t){return `${t['dear_'+sex]} ${guestName||t.guest}`}
+function person(p){const init=p[0].split(' ').map(s=>s[0]).join('').slice(0,2);return `<div class="person"><div class="ph">${init}</div><div class="n">${p[0]}</div>${p[1]?`<div class="r">${p[1][L]}</div>`:''}</div>`}
 function render(){
   const t=T[L];document.documentElement.lang=L;
   document.querySelectorAll('[data-t]').forEach(el=>{const v=t[el.dataset.t];if(typeof v==='string')el.textContent=v});
-  document.querySelectorAll('.gname').forEach(el=>el.textContent=guestName||t.guest);
+  document.querySelectorAll('[data-p]').forEach(el=>el.placeholder=t[el.dataset.p]);
+  document.querySelectorAll('[data-g="dear"]').forEach(el=>el.textContent=dear(t)+(el.classList.contains('name')?',':''));
   document.querySelectorAll('.langs button').forEach(b=>b.classList.toggle('on',b.dataset.l===L));
-  const p=document.getElementById('prog');p.innerHTML='';
-  t.prog.forEach((r,i)=>{const li=document.createElement('li');li.className='rv in';li.innerHTML=`<div class="ic"><svg viewBox="0 0 24 24">${ICONS[i]}</svg></div><div><div class="t">${r[0]||'·'}</div><div class="h">${r[1]}</div><div class="d">${r[2]}</div></div>`;li.onclick=()=>li.classList.toggle('open');p.appendChild(li)});
-  const g=GROUPS[groupKey]||GROUPS.turquoise;
-  document.getElementById('gdot').style.background=g[0];
+  document.getElementById('prog').innerHTML=t.prog.map(r=>`<li><div class="tm">${r[0]}</div><div><div class="h">${r[1]}</div><div class="d">${r[2]}</div></div></li>`).join('');
+  document.getElementById('teamB').innerHTML=TEAM_B.map(person).join('');
+  const m=document.getElementById('teamM');m.innerHTML=TEAM_M.map(person).join('');m.previousElementSibling.style.display=TEAM_M.length?'':'none';
+  document.getElementById('plusBtn').style.display=plusAllowed?'':'none';
+  const g=GROUPS[groupKey]||GROUPS.turquoise;document.getElementById('gdot').style.background=g[0];
   document.getElementById('gname').textContent=(L==='ru'?'Группа «'+g[1].ru+'»':g[1][L]+t.group);
+  document.getElementById('ftitle').textContent=t[formType==='partner'?'f_partner':'f_preview'];
   showState();
 }
 document.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>{L=b.dataset.l;localStorage.setItem('inv_lang',L);render()});
 
-/* arch opening */
+const topbar=document.getElementById('top');addEventListener('scroll',()=>topbar.classList.toggle('solid',scrollY>40),{passive:true});
+
 const cover=document.getElementById('cover'),main=document.getElementById('main');
+const AMBIENT=null; // the exhibition ambient track URL goes here once received
+let audio;const sb=document.getElementById('sound');
+function startSound(){if(!AMBIENT)return;sb.style.display='flex';audio=audio||new Audio(AMBIENT);audio.loop=true;audio.volume=.35;audio.play().then(()=>sb.classList.add('on')).catch(()=>{})}
+sb.onclick=()=>{if(!audio)return;if(audio.paused){audio.play();sb.classList.add('on')}else{audio.pause();sb.classList.remove('on')}};
 function reveal(instant){
   if(instant){cover.remove();document.body.classList.remove('locked');main.classList.add('show');return}
-  cover.classList.add('opening');
+  startSound();cover.classList.add('opening');
   setTimeout(()=>{cover.classList.add('gone');document.body.classList.remove('locked');main.classList.add('show')},2100);
   setTimeout(()=>cover.remove(),3600);
 }
 document.getElementById('openBtn').onclick=()=>reveal(false);
 document.getElementById('arch').onclick=()=>reveal(false);
 
-/* ambient sound, only after tap */
-let audio;const sb=document.getElementById('sound');
-sb.onclick=()=>{if(!audio){audio=new Audio('../bukhari/audio/music/mind.mp3');audio.loop=true;audio.volume=.35}
-  if(audio.paused){audio.play().catch(()=>{});sb.classList.add('on')}else{audio.pause();sb.classList.remove('on')}};
-
-/* reveal on scroll */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const tk=document.getElementById('ticker'),ps=document.getElementById('partners');
+addEventListener('scroll',()=>tk.classList.toggle('on',ps.getBoundingClientRect().top<innerHeight*.6),{passive:true});
 
-/* calendar */
 document.getElementById('cal').onclick=()=>{
   const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Bukhari//Invitation//EN','BEGIN:VEVENT','UID:bukhari-opening-'+token,'DTSTART:20261215T133000Z','DTEND:20261215T163000Z','SUMMARY:Bukhari Immersive Exhibition · Grand Opening','LOCATION:Tashkent City Mall, 2nd floor','END:VEVENT','END:VCALENDAR'].join('\r\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='bukhari-opening.ics';a.click();
 };
 
-/* RSVP (prototype: stored on this device) */
 function showState(){
   const s=localStorage.getItem(KEY);
   document.getElementById('ask').style.display=s?'none':'block';
-  document.getElementById('card').style.display=s==='yes'?'block':'none';
+  document.getElementById('card').style.display=(s==='yes'||s==='plus')?'block':'none';
   document.getElementById('declined').style.display=s==='no'?'block':'none';
   document.getElementById('again').style.display=s?'inline-block':'none';
-  if(s==='yes'){const q=document.getElementById('qr');q.innerHTML='';new QRCode(q,{text:'BUKHARI-CHECKIN:'+token,width:340,height:340,colorDark:'#000',colorLight:'#fff',correctLevel:QRCode.CorrectLevel.M})}
+  if(s==='yes'||s==='plus'){const q=document.getElementById('qr');q.innerHTML='';new QRCode(q,{text:'BUKHARI-CHECKIN:'+token+(s==='plus'?':+1':''),width:340,height:340,colorDark:'#000',colorLight:'#fff',correctLevel:QRCode.CorrectLevel.M})}
 }
-document.getElementById('yes').onclick=()=>{localStorage.setItem(KEY,'yes');showState()};
-document.getElementById('no').onclick=()=>{localStorage.setItem(KEY,'no');showState()};
+document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{localStorage.setItem(KEY,b.dataset.a);showState()});
 document.getElementById('again').onclick=()=>{localStorage.removeItem(KEY);showState()};
 
-/* Exhibition Mind teaser: points of light gather and warm */
+const modal=document.getElementById('modal');
+document.querySelectorAll('[data-form]').forEach(b=>b.onclick=()=>{formType=b.dataset.form;render();document.getElementById('form').style.display='';modal.querySelector('.ok').style.display='none';modal.classList.add('on')});
+function closeForm(){modal.classList.remove('on')}
+modal.onclick=e=>{if(e.target===modal)closeForm()};
+function sendForm(e){e.preventDefault();document.getElementById('form').style.display='none';modal.querySelector('.ok').style.display='block';return false}
+
 (function(){
   const c=document.getElementById('mind'),x=c.getContext('2d'),W=c.width,H=c.height;
-  const rooms=[[150,170,170,150],[360,130,160,170],[560,170,170,150],[160,370,180,150],[400,360,200,170],[620,380,120,130]];
-  const hot=[[230,245],[480,445],[640,250]];
-  const P=Array.from({length:140},()=>({x:Math.random()*W,y:Math.random()*H,vx:0,vy:0,h:hot[Math.random()*hot.length|0],w:0}));
+  const hot=[[0.40*W,0.62*H],[0.62*W,0.62*H],[0.86*W,0.55*H]];
+  const P=Array.from({length:120},()=>({x:Math.random()*W,y:H*(.45+Math.random()*.45),vx:0,vy:0,h:hot[Math.random()*hot.length|0],w:0}));
   let t=0;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   function frame(){
-    t++;x.fillStyle='rgba(0,0,0,.22)';x.fillRect(0,0,W,H);
-    x.strokeStyle='rgba(191,155,98,.35)';x.lineWidth=1;rooms.forEach(r=>{x.beginPath();x.rect(r[0]-r[2]/2,r[1]-r[3]/2,r[2],r[3]);x.stroke()});
-    const phase=(Math.sin(t/240)+1)/2;
+    t++;x.clearRect(0,0,W,H);
+    const phase=(Math.sin(t/220)+1)/2;
+    hot.forEach(h=>{const g=x.createRadialGradient(h[0],h[1],0,h[0],h[1],170);g.addColorStop(0,`rgba(255,140,60,${.28*phase})`);g.addColorStop(1,'rgba(255,140,60,0)');x.fillStyle=g;x.fillRect(0,0,W,H)});
     P.forEach(p=>{const dx=p.h[0]-p.x,dy=p.h[1]-p.y,d=Math.hypot(dx,dy)||1;
-      p.vx+=dx/d*.05*phase+(Math.random()-.5)*.35;p.vy+=dy/d*.05*phase+(Math.random()-.5)*.35;p.vx*=.94;p.vy*=.94;p.x+=p.vx;p.y+=p.vy;
-      p.w+=((d<70?1:0)-p.w)*.03;
-      const r=Math.round(220+35*p.w),g=Math.round(200-60*p.w),b=Math.round(150-90*p.w);
-      x.fillStyle=`rgba(${r},${g},${b},${.55+.4*p.w})`;x.beginPath();x.arc(p.x,p.y,1.6+2.2*p.w,0,7);x.fill()});
-    if(phase>.92){x.fillStyle=`rgba(244,239,230,${(phase-.92)*10})`;x.font='300 44px "Cormorant Garamond"';x.textAlign='center';x.fillText('Exhibition Mind',W/2,H-40)}
+      p.vx+=dx/d*.06*phase+(Math.random()-.5)*.4;p.vy+=dy/d*.04*phase+(Math.random()-.5)*.3;p.vx*=.93;p.vy*=.93;p.x+=p.vx;p.y=Math.min(H-6,Math.max(H*.38,p.y+p.vy));
+      p.w+=((d<90?1:0)-p.w)*.03;
+      x.fillStyle=`rgba(${Math.round(235+20*p.w)},${Math.round(215-80*p.w)},${Math.round(170-120*p.w)},${.6+.4*p.w})`;x.beginPath();x.arc(p.x,p.y,2.4+3*p.w,0,7);x.fill()});
     if(!reduce)requestAnimationFrame(frame);
   }frame();
 })();
