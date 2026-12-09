@@ -113,9 +113,16 @@ section{padding:var(--gap) 24px;max-width:600px;margin:0 auto}
 .sub2{color:var(--gold);margin-top:34px}
 
 .mind{text-align:center}
-.mindwrap{position:relative;aspect-ratio:16/9;border:1px solid var(--hair);overflow:hidden}
-.mindwrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.8)}
-.mindwrap canvas{position:absolute;inset:0;width:100%;height:100%}
+.mindwrap{position:relative;border:1px solid var(--hair);container-type:inline-size}
+.mindwrap img{display:block;width:100%;height:auto}
+.mind-overlay{position:absolute;inset:0;display:none;pointer-events:none;text-align:left;font-family:Montserrat,sans-serif;color:#f6eacd}
+:lang(ru) .mind-overlay,:lang(uz) .mind-overlay{display:block}
+.mind-reading{position:absolute;width:10.6%;padding:.08em .18em;font-size:1.12cqw;line-height:1.22;white-space:nowrap}
+.mind-reading span{display:block}
+.mind-reading .mind-score{font-size:1.15em}
+.mind-reading:first-child{left:26.5%;top:27.6%;background:#0a0a09}
+.mind-reading:nth-child(2){left:65.5%;top:26.4%;background:#0b100f}
+.mind-overlay .mind-demo{position:absolute;left:3.65%;top:92.8%;padding:.04em .23em;background:#151610;font-size:1.08cqw;letter-spacing:.13em;line-height:1.35}
 .mind-description{color:var(--soft);margin-top:var(--in)}
 .mind .note:empty{display:none}
 
@@ -232,8 +239,14 @@ section{padding:var(--gap) 24px;max-width:600px;margin:0 auto}
 
   <section class="mind">
     <h2 class="label caps" data-t="mind_title">Exhibition Mind</h2>
-    <div class="mindwrap rv"><img src="img/hall.jpg" alt=""><canvas id="mind" width="1200" height="675"></canvas></div>
-    
+    <figure class="mindwrap rv">
+      <img id="mind-image" src="img/exhibition-mind.webp" width="1672" height="941" loading="lazy" decoding="async" alt="Exhibition Mind demo illustration">
+      <div class="mind-overlay" aria-hidden="true">
+        <div class="mind-reading"><span data-t="mind_visitor_1"></span><span class="mind-score" data-t="mind_joy"></span></div>
+        <div class="mind-reading"><span data-t="mind_visitor_2"></span><span class="mind-score" data-t="mind_awe"></span></div>
+        <span class="mind-demo" data-t="mind_demo"></span>
+      </div>
+    </figure>
     <p class="mind-description" data-t="mind"></p>
     <div class="btns"><button class="btn" data-form="preview" data-t="preview"></button></div>
     <p class="note" data-t="mind_short"></p>
@@ -290,7 +303,7 @@ prog:[["18:30","Arrival","Coffee, greetings and first glimpses"],["19:00","Openi
 s_place:"Venue",venue:"Tashkent City Mall, 2nd floor",entrance:"Entrance and parking details to follow",b_cal:"Add to calendar",b_map:"How to get there",
 s_rsvp:"Will you join us?",confirm:"Please reply by 12 December",b_yes:"I'll be there",b_plus:"I'll be there +1",b_no:"I can't make it",thanks:"Thank you",showqr:"Show this QR code at the entrance.",group:" group",declined:"Thank you for letting us know. We hope to welcome you another time.",change:"Change my answer",
 s_team:"The team",c2:"Bukhari team",c3:"Immersive Mind team",
-mind_title:"Exhibition Mind — the brain of the exhibition",mind:"While you look at the art, the exhibition learns what moves you. Our Visitors Intelligence System anonymously maps how guests walk, where they pause and which works hold them longest, and turns it into a live picture of attention.",mind_short:"",preview:"Book a pitch & demo",c4:"Partners",
+mind_title:"Exhibition Mind — the brain of the exhibition",mind_alt:"Two visitors among illuminated artworks. Demo data: visitor 1, joy 82%; visitor 2, awe 74%.",mind_visitor_1:"VISITOR 01",mind_visitor_2:"VISITOR 02",mind_joy:"Joy 82%",mind_awe:"Awe 74%",mind_demo:"DEMO DATA",mind:"While you look at the art, the exhibition learns what moves you. Our Visitors Intelligence System anonymously maps how guests walk, where they pause and which works hold them longest, and turns it into a live picture of attention.",mind_short:"Exhibition Mind senses where visitors pause and turns attention into insight.",preview:"Book a pitch & demo",c4:"Partners",
 j_head:"Join our partner network in the next countries",journey:"Tashkent is the first chapter. Istanbul, Doha and London are next.",b_found:"Become a partner",
 f_partner:"Become a partner",f_preview:"Pitch & demo",f_name:"Your name",f_org:"Company",f_contact:"Phone or email",f_other:"Other",f_send:"Send",f_ok:"Thank you. We will contact you within 48 hours.",
 demo:"Prototype · names, groups and replies are demo data"},
@@ -303,7 +316,7 @@ prog:[["18:30","Сбор гостей","Кофе, знакомства и пер
 s_place:"Место",venue:"Tashkent City Mall, 2-й этаж",entrance:"Вход и парковка будут уточнены",b_cal:"В календарь",b_map:"Как добраться",
 s_rsvp:"Вы будете с нами?",confirm:"Просим ответить до 12 декабря",b_yes:"Приду",b_plus:"Приду +1",b_no:"Не смогу",thanks:"Спасибо",showqr:"Покажите этот QR-код на входе.",group:"",declined:"Спасибо, что сообщили. Надеемся увидеть Вас в другой раз.",change:"Изменить ответ",
 s_team:"Команда",c2:"Команда Bukhari",c3:"Команда Immersive Mind",
-mind_title:"Exhibition Mind — мозг выставки",mind:"Пока вы смотрите на каллиграфию, выставка смотрит на то, что вас трогает. Visitors Intelligence System анонимно считывает маршруты гостей, паузы у работ и зоны притяжения и в реальном времени превращает их в карту живого интереса. Так выставка учится понимать своих зрителей.",mind_short:"Exhibition Mind — интеллектуальная система, которая чувствует, где замирает зритель, и превращает внимание в знание.",preview:"Записаться на питч и демо",c4:"Партнёры",
+mind_title:"Exhibition Mind — мозг выставки",mind_alt:"Два посетителя среди светящихся орнаментов. Демоданные: посетитель 1, радость 82%; посетитель 2, восхищение 74%.",mind_visitor_1:"ПОСЕТИТЕЛЬ 01",mind_visitor_2:"ПОСЕТИТЕЛЬ 02",mind_joy:"Радость 82%",mind_awe:"Восхищение 74%",mind_demo:"ДЕМОДАННЫЕ",mind:"Пока вы смотрите на каллиграфию, выставка смотрит на то, что вас трогает. Visitors Intelligence System анонимно считывает маршруты гостей, паузы у работ и зоны притяжения и в реальном времени превращает их в карту живого интереса. Так выставка учится понимать своих зрителей.",mind_short:"Exhibition Mind — интеллектуальная система, которая чувствует, где замирает зритель, и превращает внимание в знание.",preview:"Записаться на питч и демо",c4:"Партнёры",
 j_head:"Приглашаем присоединиться к сети наших партнёров в следующих странах",journey:"Ташкент — первая глава. Дальше Стамбул, Доха и Лондон.",b_found:"Стать партнёром",
 f_partner:"Стать партнёром",f_preview:"Питч и демо",f_name:"Ваше имя",f_org:"Компания",f_contact:"Телефон или email",f_other:"Другая страна",f_send:"Отправить",f_ok:"Спасибо. Мы свяжемся с вами в течение 48 часов.",
 demo:"Прототип · имена, группы и ответы демонстрационные"},
@@ -316,7 +329,7 @@ prog:[["18:30","Mehmonlar yigʻilishi","Qahva, tanishuv va ilk taassurotlar"],["
 s_place:"Manzil",venue:"Tashkent City Mall, 2-qavat",entrance:"Kirish va avtoturargoh keyinroq aniqlanadi",b_cal:"Kalendarga",b_map:"Qanday borish mumkin",
 s_rsvp:"Biz bilan boʻlasizmi?",confirm:"Iltimos, 12-dekabrgacha javob bering",b_yes:"Kelaman",b_plus:"Kelaman +1",b_no:"Kela olmayman",thanks:"Rahmat",showqr:"Kirishda shu QR kodni koʻrsating.",group:" guruh",declined:"Xabar berganingiz uchun rahmat. Sizni boshqa safar kutib qolamiz.",change:"Javobni oʻzgartirish",
 s_team:"Jamoa",c2:"Bukhari jamoasi",c3:"Immersive Mind jamoasi",
-mind_title:"Exhibition Mind — koʻrgazmaning aqli",mind:"Siz sanʼatni tomosha qilayotganingizda, koʻrgazma sizni nima hayajonlantirishini oʻrganadi. Visitors Intelligence System mehmonlarning yoʻnalishlari va toʻxtash joylarini anonim tarzda tahlil qilib, ularni jonli qiziqish xaritasiga aylantiradi.",mind_short:"",preview:"Pitch va demoga yozilish",c4:"Hamkorlar",
+mind_title:"Exhibition Mind — koʻrgazmaning aqli",mind_alt:"Yorqin naqshlar orasida ikki tashrifchi. Namuna: birinchi tashrifchi, quvonch 82%; ikkinchi tashrifchi, hayrat 74%.",mind_visitor_1:"TASHRIFCHI 01",mind_visitor_2:"TASHRIFCHI 02",mind_joy:"Quvonch 82%",mind_awe:"Hayrat 74%",mind_demo:"NAMUNA",mind:"Siz sanʼatni tomosha qilayotganingizda, koʻrgazma sizni nima hayajonlantirishini oʻrganadi. Visitors Intelligence System mehmonlarning yoʻnalishlari va toʻxtash joylarini anonim tarzda tahlil qilib, ularni jonli qiziqish xaritasiga aylantiradi.",mind_short:"Exhibition Mind tomoshabin qayerda toʻxtashini sezadi va uning eʼtiboridan xulosa chiqaradi.",preview:"Pitch va demoga yozilish",c4:"Hamkorlar",
 j_head:"Keyingi mamlakatlardagi hamkorlarimiz tarmogʻiga qoʻshilishga taklif qilamiz",journey:"Toshkent birinchi bob. Keyingisi Istanbul, Doha va London.",b_found:"Hamkor boʻlish",
 f_partner:"Hamkor boʻlish",f_preview:"Pitch va demo",f_name:"Ismingiz",f_org:"Kompaniya",f_contact:"Telefon yoki email",f_other:"Boshqa mamlakat",f_send:"Yuborish",f_ok:"Rahmat. 48 soat ichida siz bilan bogʻlanamiz.",
 demo:"Prototip · ismlar, guruhlar va javoblar namuna uchun"}};
@@ -334,6 +347,7 @@ function dear(t){return `${t['dear_'+sex]} ${guestName||t.guest}`}
 function person(p){const init=p[0].split(' ').map(s=>s[0]).join('').slice(0,2);return `<div class="person"><div class="ph">${init}</div><div class="n">${p[0]}</div>${p[1]?`<div class="r">${p[1][L]}</div>`:''}</div>`}
 function render(){
   const t=T[L];document.documentElement.lang=L;
+  document.getElementById('mind-image').alt=t.mind_alt;
   document.querySelectorAll('[data-t]').forEach(el=>{const v=t[el.dataset.t];if(typeof v==='string')el.textContent=v});
   document.querySelectorAll('[data-p]').forEach(el=>el.placeholder=t[el.dataset.p]);
   document.querySelectorAll('[data-g="dear"]').forEach(el=>el.textContent=dear(t)+(el.classList.contains('name')?',':''));
@@ -391,23 +405,6 @@ document.querySelectorAll('[data-form]').forEach(b=>b.onclick=()=>{formType=b.da
 function closeForm(){modal.classList.remove('on')}
 modal.onclick=e=>{if(e.target===modal)closeForm()};
 function sendForm(e){e.preventDefault();document.getElementById('form').style.display='none';modal.querySelector('.ok').style.display='block';return false}
-
-(function(){
-  const c=document.getElementById('mind'),x=c.getContext('2d'),W=c.width,H=c.height;
-  const hot=[[0.40*W,0.62*H],[0.62*W,0.62*H],[0.86*W,0.55*H]];
-  const P=Array.from({length:120},()=>({x:Math.random()*W,y:H*(.45+Math.random()*.45),vx:0,vy:0,h:hot[Math.random()*hot.length|0],w:0}));
-  let t=0;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function frame(){
-    t++;x.clearRect(0,0,W,H);
-    const phase=(Math.sin(t/220)+1)/2;
-    hot.forEach(h=>{const g=x.createRadialGradient(h[0],h[1],0,h[0],h[1],170);g.addColorStop(0,`rgba(255,140,60,${.28*phase})`);g.addColorStop(1,'rgba(255,140,60,0)');x.fillStyle=g;x.fillRect(0,0,W,H)});
-    P.forEach(p=>{const dx=p.h[0]-p.x,dy=p.h[1]-p.y,d=Math.hypot(dx,dy)||1;
-      p.vx+=dx/d*.06*phase+(Math.random()-.5)*.4;p.vy+=dy/d*.04*phase+(Math.random()-.5)*.3;p.vx*=.93;p.vy*=.93;p.x+=p.vx;p.y=Math.min(H-6,Math.max(H*.38,p.y+p.vy));
-      p.w+=((d<90?1:0)-p.w)*.03;
-      x.fillStyle=`rgba(${Math.round(235+20*p.w)},${Math.round(215-80*p.w)},${Math.round(170-120*p.w)},${.6+.4*p.w})`;x.beginPath();x.arc(p.x,p.y,2.4+3*p.w,0,7);x.fill()});
-    if(!reduce)requestAnimationFrame(frame);
-  }frame();
-})();
 
 render();
 if(localStorage.getItem(KEY))reveal(true);
