@@ -40,8 +40,8 @@ button,a{font:inherit;color:inherit;background:none;border:none;cursor:pointer;t
 .trust svg{width:13px;height:13px;stroke:var(--gold2);fill:none;stroke-width:1.6;flex:none}
 .group{display:flex;flex-direction:column;align-items:center;width:100%;max-width:380px}
 .archwrap{position:relative;width:min(62vw,280px,38vh);aspect-ratio:730/965;cursor:pointer}
-.archwrap .pic{position:absolute;inset:0;background:url(img/arch.jpg) center/cover;transition:transform 2.4s var(--ease),filter 2.4s var(--ease);filter:brightness(.5) saturate(.9)}
-.archwrap .veil{position:absolute;inset:0;background:radial-gradient(60% 45% at 50% 42%,rgba(0,0,0,.2),rgba(0,0,0,.8));transition:opacity 1.6s}
+.archwrap .pic{position:absolute;inset:0;background:url(img/arch.jpg) center/cover;transition:transform 2.4s var(--ease),filter 2.4s var(--ease);filter:none}
+.archwrap .veil{display:none}
 .hadith{position:absolute;left:11%;right:11%;top:22%;text-align:center}
 .hadith .ar{font-family:Amiri,serif;font-size:clamp(17px,5vw,23px);line-height:1.85;color:#f8ecd3;direction:rtl;text-shadow:0 2px 16px #000}
 .tr{margin-top:14px;font-style:italic;color:var(--soft);font-size:17px;line-height:1.45;text-align:center}
@@ -143,6 +143,14 @@ section{padding:var(--gap) 24px;max-width:600px;margin:0 auto}
 .sheet .ok{display:none;text-align:center;font-size:20px;padding:20px 0}
 .x{float:right;color:var(--mute);font-size:26px;line-height:1;padding:0 4px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
+.intro{max-width:420px;margin:0 auto}
+.intro .name{font-size:27px;margin-bottom:14px}
+.intro p{font-size:20px;color:#efe7d8}
+.prog .d{display:none}
+.prog li+li::before{height:1px;background:rgba(201,164,106,.25)}
+.strip{height:18px;opacity:.85}
+@media(min-width:900px){.strip{height:24px}}
+.ticker{display:none}
 </style>
 </head>
 <body class="locked">
@@ -158,7 +166,7 @@ section{padding:var(--gap) 24px;max-width:600px;margin:0 auto}
   <div class="group">
     <div class="archwrap" id="arch">
       <div class="pic"></div><div class="veil"></div>
-      <div class="hadith"><div class="ar">أَلَا وَإِنَّ فِي الْجَسَدِ مُضْغَةً<br>إِذَا صَلَحَتْ صَلَحَ الْجَسَدُ كُلُّهُ<br>أَلَا وَهِيَ الْقَلْبُ</div></div>
+      
       <div class="glow"></div>
     </div>
     <div class="after" style="width:100%;display:flex;flex-direction:column;align-items:center">
@@ -173,15 +181,11 @@ section{padding:var(--gap) 24px;max-width:600px;margin:0 auto}
 <main id="main">
   <section class="hero">
     <img class="logo rv" src="img/logo-white.png" alt="Bukhari Islamic Art Exhibition">
-    <div class="archcard rv">
-      <div class="motto caps" data-t="tagline"></div>
+    <div class="intro rv">
       <div class="name" data-g="dear"></div>
       <p data-t="inv1"></p>
-      <p data-t="inv2"></p>
-      <p data-t="inv3"></p>
       <div class="sig" data-t="sig"></div>
     </div>
-    <div class="brand rv">Qalblarni boğlagan <i>meros</i></div>
   </section>
   <div class="strip"></div>
 
@@ -225,18 +229,10 @@ section{padding:var(--gap) 24px;max-width:600px;margin:0 auto}
   </section>
   <div class="strip"></div>
 
-  <section class="team">
-    <span class="label caps" data-t="s_team"></span>
-    <div class="caps sub2" style="margin-top:0" data-t="c2"></div>
-    <div class="grid" id="teamB"></div>
-    <div class="caps sub2" data-t="c3"></div>
-    <div class="grid" id="teamM"></div>
-  </section>
-
-  <section class="mind" style="padding-top:0">
+  <section class="mind">
     <span class="label caps">Exhibition Mind</span>
     <div class="mindwrap rv"><img src="img/hall.jpg" alt=""><canvas id="mind" width="1200" height="675"></canvas></div>
-    <p class="l1" data-t="mind"></p>
+    
     <div class="btns"><button class="btn" data-form="preview" data-t="preview"></button></div>
   </section>
   <div class="strip"></div>
@@ -257,7 +253,7 @@ section{padding:var(--gap) 24px;max-width:600px;margin:0 auto}
       <text class="city" x="170" y="162" text-anchor="middle">Doha</text>
       <text class="city" x="40" y="38" text-anchor="middle">London</text>
     </svg>
-    <p data-t="journey"></p>
+    
     <div class="btns"><button class="btn solid" data-form="partner" data-t="b_found"></button></div>
   </section>
 </main>
@@ -283,9 +279,9 @@ section{padding:var(--gap) 24px;max-width:600px;margin:0 auto}
 <script>
 const T={
 en:{trust:"Personal invitation from Bukhari Creative Group · no sign-up, no payment",hadith:"In the body there is a piece of flesh: when it is sound, the whole body is sound. Truly, it is the heart.",src:"Sahih al-Bukhari, 52",dear_m:"Dear",dear_f:"Dear",guest:"Guest",open:"Open the invitation",tagline:"Connecting heritage and hearts",
-inv1:"With open hearts, Bukhari Creative Group is pleased to invite you to the Grand Opening of the Bukhari Immersive Exhibition at Tashkent City Mall.",
+inv1:"Bukhari Creative Group invites you to the Grand Opening of the Bukhari Immersive Exhibition.",
 inv2:"An evening to step inside a heritage that shaped the world — through light, sound and story — and to share it with the people who make it possible.",
-inv3:"We would be honoured by your presence.",sig:"With respect, the Bukhari Creative Group team",
+inv3:"We would be honoured by your presence.",sig:"Bukhari Creative Group",
 s_prog:"Programme",date:"Tuesday, 15 December 2026",
 prog:[["18:30","Arrival","Coffee, greetings and first glimpses"],["19:00","Opening words","The organisers share the values behind the exhibition"],["19:15","Connecting hearts","Our partners on why their values meet ours"],["19:35","The Grand Tour","The immersive halls in small groups"],["20:30","Exhibition Mind","A short presentation for all guests"],["20:45","Music and the auction","An instrumental performance, followed by an auction"]],
 s_place:"Venue",venue:"Tashkent City Mall, 2nd floor",entrance:"Entrance and parking details to follow",b_cal:"Add to calendar",b_map:"How to get there",
@@ -296,9 +292,9 @@ j_head:"Join our partner network in the next countries",journey:"Tashkent is the
 f_partner:"Become a partner",f_preview:"Private presentation",f_name:"Your name",f_org:"Company",f_contact:"Phone or email",f_other:"Other",f_send:"Send",f_ok:"Thank you. We will contact you within 48 hours.",
 demo:"Prototype · names, groups and replies are demo data"},
 ru:{trust:"Персональное приглашение от Bukhari Creative Group · без регистрации и оплаты",hadith:"Поистине, в теле есть кусочек плоти: если он здоров, здорово и всё тело. Поистине, это сердце.",src:"«Сахих» аль-Бухари, 52",dear_m:"Уважаемый",dear_f:"Уважаемая",guest:"гость",open:"Открыть приглашение",tagline:"Соединяя сердца с наследием",
-inv1:"С открытым сердцем Bukhari Creative Group имеет честь пригласить Вас на торжественное открытие Bukhari Immersive Exhibition в Tashkent City Mall.",
+inv1:"Bukhari Creative Group приглашает Вас на торжественное открытие Bukhari Immersive Exhibition.",
 inv2:"Вечер, когда можно войти внутрь наследия, изменившего мир, через свет, звук и историю, и разделить его с теми, кто делает это возможным.",
-inv3:"Будем искренне рады видеть Вас.",sig:"С уважением, команда Bukhari Creative Group",
+inv3:"Будем искренне рады видеть Вас.",sig:"Bukhari Creative Group",
 s_prog:"Программа",date:"Вторник, 15 декабря 2026 года",
 prog:[["18:30","Сбор гостей","Кофе, знакомства и первые впечатления"],["19:00","Вступительное слово","Ценности, на которых построена выставка"],["19:15","Соединяя сердца","Партнёры о том, почему наши ценности совпадают"],["19:35","Большая экскурсия","Иммерсивные залы небольшими группами"],["20:30","Exhibition Mind","Короткая презентация для всех гостей"],["20:45","Музыка и аукцион","Инструментальное выступление и аукцион"]],
 s_place:"Место",venue:"Tashkent City Mall, 2-й этаж",entrance:"Вход и парковка будут уточнены",b_cal:"В календарь",b_map:"Как добраться",
@@ -309,9 +305,9 @@ j_head:"Приглашаем присоединиться к сети наших
 f_partner:"Стать партнёром",f_preview:"Закрытая презентация",f_name:"Ваше имя",f_org:"Компания",f_contact:"Телефон или email",f_other:"Другая страна",f_send:"Отправить",f_ok:"Спасибо. Мы свяжемся с вами в течение 48 часов.",
 demo:"Прототип · имена, группы и ответы демонстрационные"},
 uz:{trust:"Bukhari Creative Group shaxsiy taklifnomasi · roʻyxatdan oʻtish va toʻlovsiz",hadith:"Ogoh boʻlingiz, jasadda bir parcha goʻsht bor: u sogʻlom boʻlsa, butun jasad sogʻlom boʻladi. Ogoh boʻlingiz, u qalbdir.",src:"Sahih al-Buxoriy, 52",dear_m:"Hurmatli",dear_f:"Hurmatli",guest:"mehmon",open:"Taklifnomani ochish",tagline:"Qalblarni bogʻlagan meros",
-inv1:"Bukhari Creative Group sizni Tashkent City Mall’dagi Bukhari Immersive Exhibition koʻrgazmasining tantanali ochilishiga ochiq qalb bilan taklif etadi.",
+inv1:"Bukhari Creative Group sizni Bukhari Immersive Exhibition koʻrgazmasining tantanali ochilishiga taklif etadi.",
 inv2:"Bu oqshom dunyoni oʻzgartirgan merosga nur, ovoz va hikoya orqali kirib borasiz va uni shu ishni roʻyobga chiqarayotgan insonlar bilan baham koʻrasiz.",
-inv3:"Sizni koʻrishdan mamnun boʻlamiz.",sig:"Hurmat bilan, Bukhari Creative Group jamoasi",
+inv3:"Sizni koʻrishdan mamnun boʻlamiz.",sig:"Bukhari Creative Group",
 s_prog:"Dastur",date:"Seshanba, 2026-yil 15-dekabr",
 prog:[["18:30","Mehmonlar yigʻilishi","Qahva, tanishuv va ilk taassurotlar"],["19:00","Kirish soʻzi","Koʻrgazma tayangan qadriyatlar haqida"],["19:15","Qalblarni bogʻlab","Hamkorlar qadriyatlarimiz nega mos kelishi haqida"],["19:35","Katta ekskursiya","Immersiv zallar kichik guruhlarda"],["20:30","Exhibition Mind","Barcha mehmonlar uchun qisqa taqdimot"],["20:45","Musiqa va auksion","Cholgʻu ijrosi va auksion"]],
 s_place:"Manzil",venue:"Tashkent City Mall, 2-qavat",entrance:"Kirish va avtoturargoh keyinroq aniqlanadi",b_cal:"Kalendarga",b_map:"Qanday borish mumkin",
@@ -340,8 +336,8 @@ function render(){
   document.querySelectorAll('[data-g="dear"]').forEach(el=>el.textContent=dear(t)+(el.classList.contains('name')?',':''));
   document.querySelectorAll('.langs button').forEach(b=>b.classList.toggle('on',b.dataset.l===L));
   document.getElementById('prog').innerHTML=t.prog.map(r=>`<li><div class="tm">${r[0]}</div><div><div class="h">${r[1]}</div><div class="d">${r[2]}</div></div></li>`).join('');
-  document.getElementById('teamB').innerHTML=TEAM_B.map(person).join('');
-  const m=document.getElementById('teamM');m.innerHTML=TEAM_M.map(person).join('');m.previousElementSibling.style.display=TEAM_M.length?'':'none';
+  
+  
   document.getElementById('plusBtn').style.display=plusAllowed?'':'none';
   const g=GROUPS[groupKey]||GROUPS.turquoise;document.getElementById('gdot').style.background=g[0];
   document.getElementById('gname').textContent=(L==='ru'?'Группа «'+g[1].ru+'»':g[1][L]+t.group);
