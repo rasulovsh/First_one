@@ -116,7 +116,8 @@ section{padding:var(--gap) 24px;max-width:600px;margin:0 auto}
 .mindwrap{position:relative;aspect-ratio:16/9;border:1px solid var(--hair);overflow:hidden}
 .mindwrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.8)}
 .mindwrap canvas{position:absolute;inset:0;width:100%;height:100%}
-.mind .l1{font-size:23px;margin-top:var(--in)}
+.mind-description{color:var(--soft);margin-top:var(--in)}
+.mind .note:empty{display:none}
 
 .partners{text-align:center}
 .partners img{width:100%;max-width:820px}
@@ -230,10 +231,12 @@ section{padding:var(--gap) 24px;max-width:600px;margin:0 auto}
   <div class="strip"></div>
 
   <section class="mind">
-    <span class="label caps">Exhibition Mind</span>
+    <h2 class="label caps" data-t="mind_title">Exhibition Mind</h2>
     <div class="mindwrap rv"><img src="img/hall.jpg" alt=""><canvas id="mind" width="1200" height="675"></canvas></div>
     
+    <p class="mind-description" data-t="mind"></p>
     <div class="btns"><button class="btn" data-form="preview" data-t="preview"></button></div>
+    <p class="note" data-t="mind_short"></p>
   </section>
   <div class="strip"></div>
 
@@ -287,9 +290,9 @@ prog:[["18:30","Arrival","Coffee, greetings and first glimpses"],["19:00","Openi
 s_place:"Venue",venue:"Tashkent City Mall, 2nd floor",entrance:"Entrance and parking details to follow",b_cal:"Add to calendar",b_map:"How to get there",
 s_rsvp:"Will you join us?",confirm:"Please reply by 12 December",b_yes:"I'll be there",b_plus:"I'll be there +1",b_no:"I can't make it",thanks:"Thank you",showqr:"Show this QR code at the entrance.",group:" group",declined:"Thank you for letting us know. We hope to welcome you another time.",change:"Change my answer",
 s_team:"The team",c2:"Bukhari team",c3:"Immersive Mind team",
-mind:"This exhibition feels what you feel. Meet the Exhibition Mind — live on the night.",preview:"Request a private presentation",c4:"Partners",
+mind_title:"Exhibition Mind — the brain of the exhibition",mind:"While you look at the art, the exhibition learns what moves you. Our Visitors Intelligence System anonymously maps how guests walk, where they pause and which works hold them longest, and turns it into a live picture of attention.",mind_short:"",preview:"Book a pitch & demo",c4:"Partners",
 j_head:"Join our partner network in the next countries",journey:"Tashkent is the first chapter. Istanbul, Doha and London are next.",b_found:"Become a partner",
-f_partner:"Become a partner",f_preview:"Private presentation",f_name:"Your name",f_org:"Company",f_contact:"Phone or email",f_other:"Other",f_send:"Send",f_ok:"Thank you. We will contact you within 48 hours.",
+f_partner:"Become a partner",f_preview:"Pitch & demo",f_name:"Your name",f_org:"Company",f_contact:"Phone or email",f_other:"Other",f_send:"Send",f_ok:"Thank you. We will contact you within 48 hours.",
 demo:"Prototype · names, groups and replies are demo data"},
 ru:{trust:"Персональное приглашение от Bukhari Creative Group · без регистрации и оплаты",hadith:"Поистине, в теле есть кусочек плоти: если он здоров, здорово и всё тело. Поистине, это сердце.",src:"«Сахих» аль-Бухари, 52",dear_m:"Уважаемый",dear_f:"Уважаемая",guest:"гость",open:"Открыть приглашение",tagline:"Соединяя сердца с наследием",
 inv1:"Bukhari Creative Group приглашает Вас на торжественное открытие Bukhari Immersive Exhibition.",
@@ -300,9 +303,9 @@ prog:[["18:30","Сбор гостей","Кофе, знакомства и пер
 s_place:"Место",venue:"Tashkent City Mall, 2-й этаж",entrance:"Вход и парковка будут уточнены",b_cal:"В календарь",b_map:"Как добраться",
 s_rsvp:"Вы будете с нами?",confirm:"Просим ответить до 12 декабря",b_yes:"Приду",b_plus:"Приду +1",b_no:"Не смогу",thanks:"Спасибо",showqr:"Покажите этот QR-код на входе.",group:"",declined:"Спасибо, что сообщили. Надеемся увидеть Вас в другой раз.",change:"Изменить ответ",
 s_team:"Команда",c2:"Команда Bukhari",c3:"Команда Immersive Mind",
-mind:"Эта выставка чувствует то же, что и вы. Познакомьтесь с Exhibition Mind вживую в этот вечер.",preview:"Запросить закрытую презентацию",c4:"Партнёры",
+mind_title:"Exhibition Mind — мозг выставки",mind:"Пока вы смотрите на каллиграфию, выставка смотрит на то, что вас трогает. Visitors Intelligence System анонимно считывает маршруты гостей, паузы у работ и зоны притяжения и в реальном времени превращает их в карту живого интереса. Так выставка учится понимать своих зрителей.",mind_short:"Exhibition Mind — интеллектуальная система, которая чувствует, где замирает зритель, и превращает внимание в знание.",preview:"Записаться на питч и демо",c4:"Партнёры",
 j_head:"Приглашаем присоединиться к сети наших партнёров в следующих странах",journey:"Ташкент — первая глава. Дальше Стамбул, Доха и Лондон.",b_found:"Стать партнёром",
-f_partner:"Стать партнёром",f_preview:"Закрытая презентация",f_name:"Ваше имя",f_org:"Компания",f_contact:"Телефон или email",f_other:"Другая страна",f_send:"Отправить",f_ok:"Спасибо. Мы свяжемся с вами в течение 48 часов.",
+f_partner:"Стать партнёром",f_preview:"Питч и демо",f_name:"Ваше имя",f_org:"Компания",f_contact:"Телефон или email",f_other:"Другая страна",f_send:"Отправить",f_ok:"Спасибо. Мы свяжемся с вами в течение 48 часов.",
 demo:"Прототип · имена, группы и ответы демонстрационные"},
 uz:{trust:"Bukhari Creative Group shaxsiy taklifnomasi · roʻyxatdan oʻtish va toʻlovsiz",hadith:"Ogoh boʻlingiz, jasadda bir parcha goʻsht bor: u sogʻlom boʻlsa, butun jasad sogʻlom boʻladi. Ogoh boʻlingiz, u qalbdir.",src:"Sahih al-Buxoriy, 52",dear_m:"Hurmatli",dear_f:"Hurmatli",guest:"mehmon",open:"Taklifnomani ochish",tagline:"Qalblarni bogʻlagan meros",
 inv1:"Bukhari Creative Group sizni Bukhari Immersive Exhibition koʻrgazmasining tantanali ochilishiga taklif etadi.",
@@ -313,9 +316,9 @@ prog:[["18:30","Mehmonlar yigʻilishi","Qahva, tanishuv va ilk taassurotlar"],["
 s_place:"Manzil",venue:"Tashkent City Mall, 2-qavat",entrance:"Kirish va avtoturargoh keyinroq aniqlanadi",b_cal:"Kalendarga",b_map:"Qanday borish mumkin",
 s_rsvp:"Biz bilan boʻlasizmi?",confirm:"Iltimos, 12-dekabrgacha javob bering",b_yes:"Kelaman",b_plus:"Kelaman +1",b_no:"Kela olmayman",thanks:"Rahmat",showqr:"Kirishda shu QR kodni koʻrsating.",group:" guruh",declined:"Xabar berganingiz uchun rahmat. Sizni boshqa safar kutib qolamiz.",change:"Javobni oʻzgartirish",
 s_team:"Jamoa",c2:"Bukhari jamoasi",c3:"Immersive Mind jamoasi",
-mind:"Bu koʻrgazma siz his qilgan narsani his qiladi. Exhibition Mind bilan shu oqshom jonli tanishing.",preview:"Yopiq taqdimotga yozilish",c4:"Hamkorlar",
+mind_title:"Exhibition Mind — koʻrgazmaning aqli",mind:"Siz sanʼatni tomosha qilayotganingizda, koʻrgazma sizni nima hayajonlantirishini oʻrganadi. Visitors Intelligence System mehmonlarning yoʻnalishlari va toʻxtash joylarini anonim tarzda tahlil qilib, ularni jonli qiziqish xaritasiga aylantiradi.",mind_short:"",preview:"Pitch va demoga yozilish",c4:"Hamkorlar",
 j_head:"Keyingi mamlakatlardagi hamkorlarimiz tarmogʻiga qoʻshilishga taklif qilamiz",journey:"Toshkent birinchi bob. Keyingisi Istanbul, Doha va London.",b_found:"Hamkor boʻlish",
-f_partner:"Hamkor boʻlish",f_preview:"Yopiq taqdimot",f_name:"Ismingiz",f_org:"Kompaniya",f_contact:"Telefon yoki email",f_other:"Boshqa mamlakat",f_send:"Yuborish",f_ok:"Rahmat. 48 soat ichida siz bilan bogʻlanamiz.",
+f_partner:"Hamkor boʻlish",f_preview:"Pitch va demo",f_name:"Ismingiz",f_org:"Kompaniya",f_contact:"Telefon yoki email",f_other:"Boshqa mamlakat",f_send:"Yuborish",f_ok:"Rahmat. 48 soat ichida siz bilan bogʻlanamiz.",
 demo:"Prototip · ismlar, guruhlar va javoblar namuna uchun"}};
 const TEAM_B=[["Sevara Ibrokhim",{en:"Founder, Bukhari Creative Group",ru:"Основатель, Bukhari Creative Group",uz:"Asoschi, Bukhari Creative Group"}],["Sharof",null],["Zaytuna Saydullaeva",null]];
 const TEAM_M=[];
