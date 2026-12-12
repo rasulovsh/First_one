@@ -342,6 +342,8 @@ const token=qs.get('t')||'demo',guestName=qs.get('n'),sex=(qs.get('s')||'m').toL
 const groupKey=(qs.get('g')||'turquoise').toLowerCase();
 let L=qs.get('l')||localStorage.getItem('inv_lang')||(navigator.language||'en').slice(0,2);if(!T[L])L='en';
 const KEY='inv_rsvp_'+token;let formType='partner';
+const RSVP_URL='https://script.google.com/macros/s/AKfycbwyKR51so1nNFoPvJcVyJQoCaM9fd9xikID3jsDw3bSpy05Peh8oUGS2t8qVvMXPhlH/exec';
+function send(o){o.token=token;o.lang=L;try{fetch(RSVP_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o),keepalive:true}).catch(()=>{})}catch(e){}}
 
 function dear(t){return `${t['dear_'+sex]} ${guestName||t.guest}`}
 function person(p){const init=p[0].split(' ').map(s=>s[0]).join('').slice(0,2);return `<div class="person"><div class="ph">${init}</div><div class="n">${p[0]}</div>${p[1]?`<div class="r">${p[1][L]}</div>`:''}</div>`}
@@ -397,14 +399,14 @@ function showState(){
   document.getElementById('again').style.display=s?'inline-block':'none';
   if(s==='yes'||s==='plus'){const q=document.getElementById('qr');q.innerHTML='';new QRCode(q,{text:'BUKHARI-CHECKIN:'+token+(s==='plus'?':+1':''),width:340,height:340,colorDark:'#000',colorLight:'#fff',correctLevel:QRCode.CorrectLevel.M})}
 }
-document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{localStorage.setItem(KEY,b.dataset.a);showState()});
-document.getElementById('again').onclick=()=>{localStorage.removeItem(KEY);showState()};
+document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{localStorage.setItem(KEY,b.dataset.a);showState();send({kind:'rsvp',answer:b.dataset.a,name:guestName||'',group:groupKey,sex,url:location.href,ua:navigator.userAgent})});
+document.getElementById('again').onclick=()=>{localStorage.removeItem(KEY);showState();send({kind:'rsvp',answer:'reset',name:guestName||'',group:groupKey,sex,url:location.href,ua:navigator.userAgent})};
 
 const modal=document.getElementById('modal');
 document.querySelectorAll('[data-form]').forEach(b=>b.onclick=()=>{formType=b.dataset.form;render();document.getElementById('form').style.display='';modal.querySelector('.ok').style.display='none';modal.classList.add('on')});
 function closeForm(){modal.classList.remove('on')}
 modal.onclick=e=>{if(e.target===modal)closeForm()};
-function sendForm(e){e.preventDefault();document.getElementById('form').style.display='none';modal.querySelector('.ok').style.display='block';return false}
+function sendForm(e){e.preventDefault();const f=document.getElementById('form'),v=k=>(f.querySelector('[data-p="'+k+'"]')||{}).value||'';send({kind:formType,name:v('f_name'),org:v('f_org'),contact:v('f_contact'),country:document.getElementById('fcountry').value});document.getElementById('form').style.display='none';modal.querySelector('.ok').style.display='block';return false}
 
 render();
 if(localStorage.getItem(KEY))reveal(true);
