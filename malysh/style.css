@@ -140,3 +140,15 @@ input[type=range] { width: 100%; accent-color: var(--accent); }
 .reasons .tip { margin-top: 2px; }
 .feedback { border: 1px solid rgba(124, 140, 255, .45); }
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0; }
+
+.install {
+  position: relative; margin: 6px 16px 0; padding: 14px 40px 14px 16px; border-radius: var(--radius);
+  background: linear-gradient(160deg, #2d3470, #1d2142); border: 1px solid rgba(124, 140, 255, .5);
+  font-size: 15px; max-width: 528px;
+}
+@media (min-width: 560px) { .install { margin-left: auto; margin-right: auto; } }
+.install ol { margin: 8px 0 0; padding-left: 20px; }
+.install li { margin: 4px 0; }
+.install p { margin: 6px 0 10px; color: var(--muted); font-size: 14px; }
+.install-x { position: absolute; top: 8px; right: 8px; background: none; border: 0; color: var(--muted); font-size: 18px; padding: 6px; }
+.ios-share { display: inline-block; padding: 0 6px; border: 1px solid var(--muted); border-radius: 6px; font-size: 13px; }

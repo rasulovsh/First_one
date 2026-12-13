@@ -21,6 +21,25 @@
     <span id="status" class="status">не слушаю</span>
   </header>
 
+  <div id="install" class="install hidden">
+    <button id="installClose" class="install-x" aria-label="Закрыть">✕</button>
+    <div id="installSafari">
+      <b>Добавьте значок на экран «Домой»</b>
+      <ol>
+        <li>Нажмите кнопку «Поделиться» <span class="ios-share">⬆︎</span> внизу Safari
+          (на новых iPhone — «•••», затем «Поделиться»)</li>
+        <li>Пролистайте и выберите <b>«На экран „Домой“»</b></li>
+        <li>Нажмите <b>«Добавить»</b> — появится значок 🌙 «Малыш»</li>
+      </ol>
+    </div>
+    <div id="installOther" class="hidden">
+      <b>Откройте эту страницу в Safari</b>
+      <p>Значок на рабочий стол можно добавить только из Safari. Нажмите «•••» или значок компаса и выберите
+        «Открыть в Safari», или скопируйте ссылку:</p>
+      <button id="copyLink" class="btn tiny">📋 Скопировать ссылку</button>
+    </div>
+  </div>
+
   <main>
     <!-- ===== Экран: Слушать ===== -->
     <section id="tab-listen" class="tab active">
