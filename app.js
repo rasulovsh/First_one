@@ -577,6 +577,24 @@ $('#btnTestNtfy').addEventListener('click', async () => {
   toast((await notifyRemote('Тест: уведомления работают 👍', 'white_check_mark', 'default')) ? 'Отправлено' : 'Не удалось отправить');
 });
 
+/* ---------- подсказка «добавить на экран Домой» ---------- */
+(function installHint() {
+  const standalone = window.navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+  if (standalone) return;
+  const ua = navigator.userAgent;
+  const ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (!ios || store.get('installHidden', false)) return;
+  // внутри других приложений (Telegram, Claude, Chrome…) пункта «На экран Домой» нет
+  const safari = /Safari\//.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS|YaBrowser|Telegram|Instagram|FBAN|FBAV|Line\//.test(ua);
+  $('#install').classList.remove('hidden');
+  if (!safari) { $('#installSafari').classList.add('hidden'); $('#installOther').classList.remove('hidden'); }
+  $('#installClose').addEventListener('click', () => { $('#install').classList.add('hidden'); store.set('installHidden', true); });
+  $('#copyLink').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(location.href); toast('Ссылка скопирована — вставьте её в Safari'); }
+    catch { prompt('Скопируйте ссылку:', location.href); }
+  });
+})();
+
 /* ---------- старт ---------- */
 renderSince();
 setInterval(renderSince, 30000);
