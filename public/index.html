@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Итоги</title>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Итоги" />
+  <meta name="theme-color" content="#0b0b0f" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icon-180.png" />
+  <link rel="icon" href="icon-192.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Экран записи -->
+  <main id="home" class="screen">
+    <header class="top">
+      <button id="openHistory" class="ghost" aria-label="Записи">Записи <span id="badge" class="badge" hidden></span></button>
+    </header>
+
+    <section class="center">
+      <div id="timer" class="timer">00:00</div>
+      <div id="hint" class="hint">Нажмите, чтобы начать запись</div>
+      <button id="rec" class="rec" aria-label="Запись">
+        <span class="ring"></span>
+        <span class="core"></span>
+      </button>
+      <canvas id="wave" class="wave" width="600" height="80"></canvas>
+      <div id="status" class="status" role="status"></div>
+    </section>
+  </main>
+
+  <!-- Список записей -->
+  <section id="history" class="screen sheet" hidden>
+    <header class="top">
+      <button class="ghost back" data-back>‹ Назад</button>
+      <h1>Записи</h1>
+      <span></span>
+    </header>
+    <div id="pending"></div>
+    <ul id="list" class="list"></ul>
+    <p id="empty" class="muted center-text" hidden>Пока нет записей</p>
+  </section>
+
+  <!-- Одна запись -->
+  <section id="detail" class="screen sheet" hidden>
+    <header class="top">
+      <button class="ghost back" data-back>‹ Записи</button>
+      <span></span>
+      <button id="share" class="ghost">Поделиться</button>
+    </header>
+    <div id="detailBody" class="detail"></div>
+  </section>
+
+  <!-- Код доступа -->
+  <dialog id="tokenDlg">
+    <form method="dialog">
+      <h2>Код доступа</h2>
+      <p class="muted">Введите код (APP_TOKEN), заданный на сервере. Он сохранится на этом устройстве.</p>
+      <input id="tokenInput" type="password" autocomplete="current-password" placeholder="Код" required />
+      <menu><button value="ok" class="primary">Сохранить</button></menu>
+    </form>
+  </dialog>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>

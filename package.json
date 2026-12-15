@@ -1,0 +1,30 @@
+{
+  "name": "itogi-recorder",
+  "version": "1.0.0",
+  "description": "",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rasulovsh/First_one.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/rasulovsh/First_one/issues"
+  },
+  "homepage": "https://github.com/rasulovsh/First_one#readme",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.21.0",
+    "@aws-sdk/client-s3": "^3.1190.0",
+    "express": "^5.3.0",
+    "multer": "^2.5.0"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  }
+}
