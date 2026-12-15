@@ -9,7 +9,7 @@ import { summarize } from "./lib/summarize.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
-const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 1024 * 1024 * 1024 } });
+const upload = multer({ storage: multer.memoryStorage(), defParamCharset: "utf8", limits: { fileSize: 1024 * 1024 * 1024 } });
 const APP_TOKEN = process.env.APP_TOKEN || "";
 
 app.use(express.static(path.join(__dirname, "public")));
@@ -23,23 +23,43 @@ function auth(req, res, next) {
 }
 const hash = (s) => crypto.createHash("sha256").update(String(s)).digest();
 
-const EXT = { "audio/mp4": "m4a", "audio/x-m4a": "m4a", "audio/aac": "aac", "audio/webm": "webm", "audio/ogg": "ogg", "audio/mpeg": "mp3", "audio/wav": "wav" };
+const EXT = { "audio/mp4": "m4a", "audio/x-m4a": "m4a", "audio/m4a": "m4a", "audio/aac": "aac", "audio/webm": "webm", "audio/ogg": "ogg", "audio/mpeg": "mp3", "audio/mp3": "mp3", "audio/wav": "wav", "audio/x-wav": "wav", "audio/flac": "flac", "video/mp4": "mp4", "video/quicktime": "mov" };
+const MIME_BY_EXT = { m4a: "audio/mp4", mp4: "video/mp4", aac: "audio/aac", mp3: "audio/mpeg", wav: "audio/wav", ogg: "audio/ogg", opus: "audio/ogg", webm: "audio/webm", flac: "audio/flac", mov: "video/quicktime", caf: "audio/x-caf", amr: "audio/amr" };
+
+// Быстрые команды iOS часто присылают файл как application/octet-stream — определяем тип по расширению.
+function detectMime(file) {
+  const ext = path.extname(file.originalname || "").slice(1).toLowerCase();
+  const declared = (file.mimetype || "").split(";")[0].toLowerCase();
+  if (EXT[declared]) return { mime: declared, ext: EXT[declared] };
+  if (MIME_BY_EXT[ext]) return { mime: MIME_BY_EXT[ext], ext };
+  if (declared.startsWith("audio/") || declared.startsWith("video/")) return { mime: declared, ext: ext || "bin" };
+  return null;
+}
 const metaKey = (id) => `meta/${id}.json`;
 
 app.get("/api/ping", auth, (req, res) => res.json({ ok: true }));
 
 // Приём записи: сразу кладём аудио в облако, отвечаем, а расшифровку и итоги делаем в фоне.
-app.post("/api/recordings", auth, upload.single("audio"), async (req, res) => {
+// Приём записи из приложения, загрузки файла или быстрой команды iOS (имя поля любое).
+app.post("/api/recordings", auth, upload.any(), async (req, res) => {
+  req.file = (req.files || [])[0];
   if (!req.file) return res.status(400).json({ error: "Нет аудиофайла" });
-  const mime = (req.file.mimetype || "audio/mp4").split(";")[0];
+  const type = detectMime(req.file);
+  if (!type) return res.status(415).json({ error: `Это не похоже на аудио: ${req.file.originalname || req.file.mimetype}` });
+  const { mime } = type;
+  // Приложение само сообщает источник; запросы без него — из быстрой команды «Поделиться».
+  const source = ["app", "upload"].includes(req.body.source) ? req.body.source : "shortcut";
+  const sourceName = (req.file.originalname || "").replace(/\.[^.]+$/, "").slice(0, 120) || null;
   const id = `${new Date().toISOString().replace(/[:.]/g, "-")}_${crypto.randomBytes(3).toString("hex")}`;
-  const audioKey = `audio/${id}.${EXT[mime] || "m4a"}`;
+  const audioKey = `audio/${id}.${type.ext}`;
   const meta = {
     id,
     createdAt: new Date().toISOString(),
     durationSec: Number(req.body.durationSec) || null,
     audioKey,
     mime,
+    source,
+    sourceName,
     status: "processing",
     title: "Обработка…",
   };

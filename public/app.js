@@ -146,7 +146,8 @@ async function uploadPending(onlySid) {
   for (const p of list) {
     const ext = p.blob.type.includes("webm") ? "webm" : "m4a";
     const fd = new FormData();
-    fd.append("audio", p.blob, `${p.sid}.${ext}`);
+    fd.append("audio", p.blob, p.name || `${p.sid}.${ext}`);
+    fd.append("source", p.source || "app");
     if (p.durationSec) fd.append("durationSec", p.durationSec);
     setStatus(`Сохраняю в облако… (${(p.blob.size / 1048576).toFixed(1)} МБ)`);
     try {
@@ -160,6 +161,32 @@ async function uploadPending(onlySid) {
   }
   renderPending();
   return last;
+}
+
+/* ---------- Загрузка готового файла (например, из «Диктофона» или «Файлов») ---------- */
+$("#fileInput").onchange = async (e) => {
+  const file = e.target.files[0];
+  e.target.value = "";
+  if (!file) return;
+  if (recorder) { setStatus("Сначала остановите текущую запись"); return; }
+  const sid = `f${Date.now()}`;
+  const durationSec = await mediaDuration(file);
+  // Сначала кладём на телефон — если сеть пропадёт, файл отправится позже.
+  await tx("pending", "readwrite", (s) => s.put({ sid, blob: file, name: file.name, durationSec, source: "upload" }));
+  const item = await uploadPending(sid);
+  if (item) openDetail(item.id);
+};
+function mediaDuration(file) {
+  return new Promise((resolve) => {
+    const el = document.createElement("audio");
+    const url = URL.createObjectURL(file);
+    const done = (v) => { URL.revokeObjectURL(url); resolve(v); };
+    el.preload = "metadata";
+    el.onloadedmetadata = () => done(Number.isFinite(el.duration) ? Math.round(el.duration) : null);
+    el.onerror = () => done(null);
+    setTimeout(() => done(null), 5000);
+    el.src = url;
+  });
 }
 
 /* ---------- Индикаторы ---------- */
@@ -240,7 +267,8 @@ async function renderPending() {
     ...list.map((p) => {
       const d = document.createElement("div");
       d.className = "pending-card";
-      d.innerHTML = `<span>${p.recovered ? "Восстановленная запись" : "Не отправлено"} · ${(p.blob.size / 1048576).toFixed(1)} МБ</span><button>Отправить</button>`;
+      d.innerHTML = `<span></span><button>Отправить</button>`;
+      d.querySelector("span").textContent = `${p.recovered ? "Восстановленная запись" : p.name || "Не отправлено"} · ${(p.blob.size / 1048576).toFixed(1)} МБ`;
       d.querySelector("button").onclick = async () => { await uploadPending(p.sid); openHistory(); };
       return d;
     })
@@ -259,7 +287,8 @@ async function openDetail(id, attempt = 0) {
     body.innerHTML = `<p class="muted">${esc(e.message)}</p>`; return;
   }
   const audioSrc = `/api/recordings/${id}/audio?token=${encodeURIComponent(token)}`;
-  const meta = `<div class="meta">${fmtDate(it.createdAt)}${it.durationSec ? " · " + fmtDur(it.durationSec) : ""}</div>`;
+  const from = it.source === "shortcut" ? "через «Поделиться»" : it.source === "upload" ? "загружено из файла" : "";
+  const meta = `<div class="meta">${fmtDate(it.createdAt)}${it.durationSec ? " · " + fmtDur(it.durationSec) : ""}${from ? " · " + from : ""}${it.source !== "app" && it.sourceName ? ` · ${esc(it.sourceName)}` : ""}</div>`;
   currentShare = null;
 
   if (it.status === "done") {

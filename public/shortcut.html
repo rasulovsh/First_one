@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Быстрая команда «Итоги»</title>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#0b0b0f" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .guide { padding-bottom: 50px; }
+    .guide h1 { font-size: 26px; line-height: 1.2; margin: 6px 0 8px; }
+    .guide h2 { font-size: 15px; text-transform: uppercase; letter-spacing: .6px; color: var(--muted); margin: 28px 0 10px; }
+    .steps { counter-reset: s; list-style: none; padding: 0; margin: 0; }
+    .steps > li { counter-increment: s; background: var(--card); border-radius: 14px; padding: 14px 16px 14px 52px; margin: 10px 0; position: relative; }
+    .steps > li::before { content: counter(s); position: absolute; left: 14px; top: 13px; width: 26px; height: 26px; border-radius: 50%;
+      background: #0a84ff; color: #fff; font-weight: 700; font-size: 15px; display: grid; place-items: center; }
+    .steps ul { padding-left: 18px; margin: 6px 0 0; }
+    .steps li li { margin: 4px 0; }
+    b.ui { color: #fff; background: #2a2a33; padding: 1px 6px; border-radius: 6px; font-weight: 600; white-space: nowrap; }
+    .field { display: flex; gap: 8px; align-items: center; margin: 8px 0 2px; }
+    .field code { flex: 1; min-width: 0; overflow-wrap: anywhere; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 9px 10px;
+      font: 14px ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .field button { color: #0a84ff; font-weight: 600; font-size: 15px; padding: 8px 4px; flex: none; }
+    .note { background: #10202e; border: 1px solid #173a57; border-radius: 14px; padding: 12px 16px; font-size: 15px; margin-top: 14px; }
+  </style>
+</head>
+<body>
+  <section class="screen">
+    <header class="top">
+      <a class="ghost" href="./" style="text-decoration:none">‹ Назад</a>
+      <span></span><span></span>
+    </header>
+
+    <div class="guide">
+      <h1>Запись с заблокированным экраном</h1>
+      <p class="muted">Пишите встречу во встроенном «Диктофоне» — он работает и при заблокированном экране.
+        Потом одно действие — «Поделиться → Итоги» — и запись уйдёт сюда за расшифровкой и итогами.</p>
+
+      <h2>Настройка — один раз, 2 минуты</h2>
+      <ol class="steps">
+        <li>Откройте приложение <b class="ui">Быстрые команды</b> и нажмите <b class="ui">+</b> в правом верхнем углу.</li>
+        <li>Нажмите на название вверху → <b class="ui">Переименовать</b> → введите <b class="ui">Итоги</b>.</li>
+        <li>Нажмите <b class="ui">ⓘ</b> внизу (или «Настройки» команды) и включите
+          <b class="ui">Показывать в меню «Поделиться»</b>. Нажмите «Готово».</li>
+        <li>Нажмите <b class="ui">Добавить действие</b>, найдите <b class="ui">Получить содержимое URL</b> и добавьте его.
+          В поле «URL» вставьте адрес:
+          <div class="field"><code id="url">…</code><button data-copy="url">Копировать</button></div>
+        </li>
+        <li>В этом же действии нажмите <b class="ui">›</b> (стрелку «Показать больше») и настройте:
+          <ul>
+            <li><b class="ui">Метод</b> → <b class="ui">POST</b></li>
+            <li><b class="ui">Заголовки</b> → <b class="ui">Добавить новый заголовок</b>:<br>
+              ключ <div class="field"><code id="hkey">x-app-token</code><button data-copy="hkey">Копировать</button></div>
+              значение <div class="field"><code id="token">…</code><button data-copy="token">Копировать</button></div>
+            </li>
+            <li><b class="ui">Тело запроса</b> → <b class="ui">Форма</b> → <b class="ui">Добавить новое поле</b> → <b class="ui">Файл</b>:<br>
+              ключ <b class="ui">audio</b>, значение — нажмите на поле и выберите <b class="ui">Ввод быстрой команды</b>.</li>
+          </ul>
+        </li>
+        <li>Добавьте действие <b class="ui">Показать уведомление</b> с текстом:
+          <div class="field"><code id="note">Запись отправлена ✓ Итоги будут в приложении «Итоги» через 1–2 минуты</code><button data-copy="note">Копировать</button></div>
+        </li>
+        <li>Нажмите <b class="ui">Готово</b>. Команда настроена.</li>
+      </ol>
+
+      <h2>Как пользоваться</h2>
+      <ol class="steps">
+        <li>Запишите встречу в <b class="ui">Диктофоне</b> — экран можно блокировать, телефон можно убрать в карман.</li>
+        <li>После встречи откройте запись → <b class="ui">•••</b> → <b class="ui">Поделиться</b> → <b class="ui">Итоги</b>.</li>
+        <li>Через минуту-две откройте приложение «Итоги» → <b class="ui">Записи</b>: там расшифровка и итоги.</li>
+      </ol>
+
+      <div class="note">
+        Так же можно отправлять записи из Telegram, WhatsApp, «Файлов» и любых других приложений — везде, где есть «Поделиться».
+        А если файл уже лежит на телефоне, проще нажать <b class="ui">Загрузить запись</b> на главном экране приложения.
+      </div>
+      <div class="note" id="noToken" hidden>
+        Код доступа ещё не введён на этом устройстве. Откройте главный экран приложения, введите код и вернитесь сюда —
+        он подставится сам. Или впишите тот код (APP_TOKEN), который задан на сервере.
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const token = localStorage.getItem("appToken") || "";
+    document.getElementById("url").textContent = location.origin + "/api/recordings";
+    document.getElementById("token").textContent = token || "ваш код доступа";
+    document.getElementById("noToken").hidden = Boolean(token);
+    for (const b of document.querySelectorAll("[data-copy]")) {
+      b.onclick = async () => {
+        const text = document.getElementById(b.dataset.copy).textContent;
+        try { await navigator.clipboard.writeText(text); } catch {}
+        const old = b.textContent;
+        b.textContent = "Скопировано ✓";
+        setTimeout(() => (b.textContent = old), 1500);
+      };
+    }
+  </script>
+</body>
+</html>
