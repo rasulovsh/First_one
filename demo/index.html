@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Итоги — демо</title>
+<meta name="claude:search" content="Демо диктофона с резюме встречи: человек надиктовывает или вставляет текст разговора, а Claude пишет итоги — коротко, решения, задачи, открытые вопросы. Тёмный экран с большой красной кнопкой и списком прошлых записей. Похоже на голосовые заметки с автоматическим протоколом совещания.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f4f6,#0b0b0f);--card:light-dark(#fff,#17171d);--line:light-dark(#dcdce2,#2a2a33);--ink:light-dark(#111116,#f2f2f5);--muted:light-dark(#6b6b76,#8b8b96);--red:#ff3b30;--blue:light-dark(#0062d1,#0a84ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;overflow-x:clip}
+main{max-width:720px;margin:0 auto;padding:18px 16px 60px}
+h1{font-size:34px;line-height:1.05;margin:6px 0 4px;letter-spacing:-.5px}
+.sub{color:var(--muted);margin:0 0 18px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.rec{display:flex;align-items:center;gap:18px;background:var(--card);border-radius:22px;padding:18px}
+.big{width:92px;height:92px;border-radius:50%;border:5px solid var(--ink);position:relative;flex:none}
+.big i{position:absolute;inset:9px;border-radius:50%;background:var(--red);transition:inset .2s,border-radius .2s}
+.big.on{border-color:var(--red)}.big.on i{inset:28px;border-radius:9px}
+.rec p{margin:0;color:var(--muted);font-size:15px}.rec b{display:block;color:var(--ink);font-size:18px;margin-bottom:2px}
+textarea{width:100%;min-height:210px;margin-top:14px;padding:14px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:17px/1.5 inherit;font-family:inherit;resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.go{background:var(--red);color:#fff;font-weight:700;border-radius:14px;padding:0 22px;flex:1}
+.go:disabled{opacity:.45}
+.sec{background:var(--card);border-radius:14px;padding:0 16px;color:var(--blue);font-weight:600}
+.muted{color:var(--muted);font-size:14px}
+.out{background:var(--card);border-radius:22px;padding:6px 20px 18px;margin-top:22px}
+.out h1{font-size:28px;margin:14px 0 2px}
+.out h2{font-size:14px;letter-spacing:.4px;color:var(--muted);margin:20px 0 6px;font-weight:700}
+.out ul{padding-left:20px;margin:0}.out li{margin:4px 0}
+.out li.t{list-style:none;margin-left:-20px}.out li.t::before{content:"☐  ";color:var(--muted)}
+h3{font-size:20px;margin:34px 0 8px}
+.list{list-style:none;padding:0;margin:0}
+.list li{background:var(--card);border-radius:14px;margin:8px 0}
+.list button{width:100%;text-align:left;padding:12px 16px;display:block}
+.list small{color:var(--muted);display:block;font-size:14px}
+.note{border-left:3px solid var(--red);padding:2px 0 2px 12px;color:var(--muted);font-size:15px;margin-top:14px}
+@media(prefers-reduced-motion:reduce){.big i{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Итоги</h1>
+  <p class="sub">Говорите — Claude сделает итоги встречи. Демо-версия.</p>
+
+  <section class="rec">
+    <button class="big" id="mic" aria-label="Говорить"><i></i></button>
+    <div><b id="micTitle">Нажмите и говорите</b><p id="micHint">Текст появится ниже.</p></div>
+  </section>
+
+  <textarea id="text" placeholder="Здесь будет текст разговора. Можно надиктовать, вставить или напечатать."></textarea>
+  <div class="row">
+    <button class="go" id="go" disabled>Сделать итоги</button>
+    <button class="sec" id="clear">Очистить</button>
+  </div>
+  <p class="muted" id="status"></p>
+
+  <section class="out" id="out" hidden>
+    <div id="result"></div>
+    <div class="row"><button class="sec" id="copy">Копировать итоги</button><button class="sec" id="showText">Показать текст</button></div>
+  </section>
+
+  <h3>Прошлые записи</h3>
+  <ul class="list" id="list"></ul>
+  <p class="muted" id="empty">Пока пусто. Записи хранятся в вашем аккаунте Claude и видны только вам.</p>
+
+  <p class="note">Демо: сохраняется только текст, без аудио и без деления по спикерам. Полная версия с записью при заблокированном экране — в репозитории проекта.</p>
+</main>
+
+<script>
+{
+const $ = (s) => document.querySelector(s);
+const text = $("#text"), go = $("#go"), statusEl = $("#status"), mic = $("#mic");
+let dict = null, sample = null, db = null, uid = null, current = null, listening = false;
+
+const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const keyboardMode = () => !dict;
+function setMicHint() {
+  if (dict) { $("#micTitle").textContent = listening ? "Слушаю… нажмите, чтобы остановить" : "Нажмите и говорите"; $("#micHint").textContent = "Текст появится ниже."; }
+  else { $("#micTitle").textContent = "Нажмите, затем 🎙 на клавиатуре"; $("#micHint").textContent = isIOS ? "Диктовка iPhone: микрофон в правом нижнем углу клавиатуры. Если она остановилась на паузе — нажмите его снова." : "Используйте диктовку вашей системы или вставьте текст."; }
+}
+setMicHint();
+
+try { text.value = localStorage.getItem("itogi-draft") || ""; } catch {}
+const sync = () => { go.disabled = text.value.trim().length < 20 || !sample; try { localStorage.setItem("itogi-draft", text.value); } catch {} };
+text.addEventListener("input", sync);
+
+mic.onclick = () => {
+  if (keyboardMode()) { text.focus(); text.setSelectionRange(text.value.length, text.value.length); return; }
+  if (listening) { dict.stop().catch(() => {}); return; }
+  dict.start().catch((e) => { if (e?.code === "not_granted" || e?.message?.includes("not_granted")) { dict = null; setMicHint(); } statusEl.textContent = "Микрофон недоступен — используйте диктовку клавиатуры."; });
+};
+
+let partialBase = null;
+function wireDictation() {
+  dict.onState(({ state }) => { listening = state === "listening"; mic.classList.toggle("on", listening); if (!listening) partialBase = null; setMicHint(); });
+  dict.onPartial(({ text: t }) => { if (partialBase === null) partialBase = text.value; text.value = join(partialBase, t); });
+  dict.onFinal(({ text: t }) => { text.value = join(partialBase ?? text.value, t); partialBase = null; sync(); });
+}
+const join = (a, b) => (a && !/\s$/.test(a) ? a + " " : a) + b;
+
+const SYSTEM = `Ты делаешь итоги совещаний и голосовых заметок по тексту разговора.
+Пиши на том же языке, на котором написан текст (русский, узбекский или другой).
+Текст набран диктовкой: в нём могут быть ошибки распознавания и нет пунктуации — понимай по смыслу.
+Не выдумывай то, чего нет в тексте. Пустой раздел — "не обсуждалось".
+Ответ — только Markdown, строго в таком порядке:
+# <название, 3–7 слов>
+## Коротко
+2–4 предложения.
+## Ключевые решения
+- ...
+## Задачи
+- [ ] Кто — что — срок (если назван)
+## Открытые вопросы
+- ...
+## Важные детали
+- цифры, даты, имена, суммы`;
+
+go.onclick = async () => {
+  const src = text.value.trim();
+  go.disabled = true;
+  statusEl.textContent = "Claude пишет итоги…";
+  $("#out").hidden = false;
+  $("#result").textContent = "";
+  try {
+    const r = await sample(`${SYSTEM}\n\n<transcript>\n${src}\n</transcript>`, {
+      cache: false,
+      onText: ({ text: t }) => { $("#result").innerHTML = md(t); },
+    });
+    const summary = r.text.trim();
+    $("#result").innerHTML = md(summary);
+    const title = (summary.match(/^#\s+(.+)$/m)?.[1] || "Запись").trim();
+    current = { title, text: src, summary, createdAt: Date.now() };
+    statusEl.textContent = "Готово ✓";
+    if (db && uid) {
+      try { await db.collection(`data/users/${uid}`).doc(`n${current.createdAt}`).set(current); statusEl.textContent = "Готово ✓ Сохранено в вашем аккаунте"; }
+      catch { statusEl.textContent = "Готово ✓ (сохранить не получилось — скопируйте итоги)"; }
+    }
+    text.value = ""; sync();
+  } catch (e) {
+    statusEl.textContent = e?.code === "rate_limited" ? "Лимит запросов — попробуйте через минуту." : e?.code === "not_granted" ? "Нужно разрешить странице обращаться к Claude." : "Не получилось: " + (e?.message || e);
+    if (e?.text) $("#result").innerHTML = md(e.text);
+  }
+  sync();
+};
+
+$("#clear").onclick = () => { text.value = ""; sync(); text.focus(); };
+$("#copy").onclick = async () => {
+  const s = current?.summary || $("#result").innerText;
+  try { await navigator.clipboard.writeText(s); $("#copy").textContent = "Скопировано ✓"; } catch { $("#copy").textContent = "Не вышло — выделите текст"; }
+  setTimeout(() => ($("#copy").textContent = "Копировать итоги"), 1600);
+};
+$("#showText").onclick = () => {
+  if (!current) return;
+  const open = $("#showText").dataset.open === "1";
+  $("#showText").dataset.open = open ? "" : "1";
+  $("#showText").textContent = open ? "Показать текст" : "Показать итоги";
+  if (open) $("#result").innerHTML = md(current.summary);
+  else { const pre = document.createElement("p"); pre.style.whiteSpace = "pre-wrap"; pre.textContent = current.text; $("#result").replaceChildren(pre); }
+};
+
+function show(n) {
+  current = n;
+  $("#out").hidden = false;
+  $("#showText").dataset.open = ""; $("#showText").textContent = "Показать текст";
+  $("#result").innerHTML = md(n.summary);
+  $("#out").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+}
+
+function renderList(docs) {
+  $("#empty").hidden = docs.length > 0;
+  $("#list").replaceChildren(...docs.map((d) => {
+    const n = d.data(), li = document.createElement("li"), b = document.createElement("button"), s = document.createElement("small");
+    b.textContent = n.title || "Запись";
+    s.textContent = new Date(n.createdAt).toLocaleString("ru-RU", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+    b.append(s); b.onclick = () => show(n); li.append(b); return li;
+  }));
+}
+
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+function md(src) {
+  const il = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+  let h = "", ul = false;
+  for (const line of (src || "").split("\n")) {
+    const li = line.match(/^\s*[-*]\s+(.*)$/); let m;
+    if (!li && ul) { h += "</ul>"; ul = false; }
+    if ((m = line.match(/^#\s+(.*)/))) h += `<h1>${il(m[1])}</h1>`;
+    else if ((m = line.match(/^#{2,6}\s+(.*)/))) h += `<h2>${il(m[1])}</h2>`;
+    else if (li) { if (!ul) { h += "<ul>"; ul = true; } const t = li[1].match(/^\[[ xX]\]\s*(.*)$/); h += t ? `<li class="t">${il(t[1])}</li>` : `<li>${il(li[1])}</li>`; }
+    else if (line.trim()) h += `<p>${il(line)}</p>`;
+  }
+  return h + (ul ? "</ul>" : "");
+}
+
+(async () => {
+  const use = window.claude?.use;
+  if (!use) { statusEl.textContent = "Откройте эту страницу на claude.ai, чтобы работали итоги."; return; }
+  use("dictation").then((d) => { if (d) { dict = d; wireDictation(); setMicHint(); } }).catch(() => {});
+  use("sample").then((s) => { sample = s; if (!s) statusEl.textContent = "Итоги недоступны в этом просмотре."; sync(); }).catch(() => {});
+  const [d, u] = await Promise.all([use("db").catch(() => null), use("user").catch(() => null)]);
+  if (!d || !u) { $("#empty").textContent = "Чтобы сохранять записи, войдите в Claude."; return; }
+  try {
+    uid = await u.id(); db = d;
+    db.collection(`data/users/${uid}`).orderBy("createdAt", "desc").limit(50).onSnapshot((snap) => renderList(snap.docs), () => {});
+  } catch { $("#empty").textContent = "Список записей сейчас недоступен."; }
+})();
+}
+</script>
+</body>
+</html>
